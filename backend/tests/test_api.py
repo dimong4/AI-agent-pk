@@ -1,9 +1,19 @@
 import pytest
 from fastapi.testclient import TestClient
 
+from app.agents.stubs import SocketChecker, StubCatalog, StubPicker
+from app.api.dependencies import get_build_service
 from app.main import app
+from app.services.build_service import BuildService
 
 client = TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def use_stub_service(monkeypatch: pytest.MonkeyPatch) -> None:
+    catalog = StubCatalog()
+    service = BuildService(catalog, StubPicker(catalog), SocketChecker(), timeout_s=5)
+    monkeypatch.setitem(app.dependency_overrides, get_build_service, lambda: service)
 
 
 def test_health() -> None:

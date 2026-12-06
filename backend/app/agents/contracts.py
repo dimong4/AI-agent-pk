@@ -9,6 +9,10 @@ from typing import Protocol
 from app.schemas import BuildRequest, CompatibilityReport, Part, PartCategory
 
 
+class PickerUnavailableError(RuntimeError):
+    """Подборщику недоступны данные, нужные для ответа."""
+
+
 class Catalog(Protocol):
     """Каталог деталей (сейчас CSV, потом MCP-сервер)."""
 

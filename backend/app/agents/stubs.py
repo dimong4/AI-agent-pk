@@ -103,17 +103,17 @@ class SocketChecker:
             _socket_issue(cpu, board)
             for cpu in cpus
             for board in boards
-            if cpu.socket and board.socket
+            if cpu.normalized_socket and board.normalized_socket
         ]
         is_compatible = all(issue.status != CheckStatus.ERROR for issue in issues)
         return CompatibilityReport(is_compatible=is_compatible, issues=issues)
 
 
 def _socket_issue(cpu: Part, board: Part) -> CompatibilityIssue:
-    if cpu.socket == board.socket:
+    if cpu.normalized_socket == board.normalized_socket:
         return CompatibilityIssue(
             status=CheckStatus.OK,
-            message=f"Сокеты совпадают: {cpu.name} и {board.name} — {cpu.socket}",
+            message=f"Сокеты совпадают: {cpu.name} и {board.name} — {cpu.normalized_socket}",
             part_ids=[cpu.id, board.id],
             source_url=board.spec_url,
         )

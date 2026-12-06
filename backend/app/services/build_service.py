@@ -1,0 +1,76 @@
+import asyncio
+import logging
+import time
+from collections.abc import Awaitable
+from typing import TypeVar
+
+from app.agents.contracts import Catalog, Checker, Picker
+from app.schemas import BuildOption, BuildRequest, BuildResponse, Part
+
+logger = logging.getLogger(__name__)
+
+T = TypeVar("T")
+
+
+class UnknownPartError(LookupError):
+    def __init__(self, part_id: str) -> None:
+        super().__init__(f"Деталь {part_id!r} не найдена в каталоге")
+        self.part_id = part_id
+
+
+class AgentTimeoutError(TimeoutError):
+    pass
+
+
+class BuildService:
+    """Склеивает каталог, подборщика и проверяющего в один сценарий."""
+
+    def __init__(
+        self, catalog: Catalog, picker: Picker, checker: Checker, timeout_s: float
+    ) -> None:
+        self._catalog = catalog
+        self._picker = picker
+        self._checker = checker
+        self._timeout_s = timeout_s
+
+    @property
+    def catalog(self) -> Catalog:
+        return self._catalog
+
+    def resolve_parts(self, part_ids: list[str]) -> list[Part]:
+        parts = []
+        for part_id in part_ids:
+            part = self._catalog.get_part(part_id)
+            if part is None:
+                raise UnknownPartError(part_id)
+            parts.append(part)
+        return parts
+
+    async def build(self, request: BuildRequest) -> BuildResponse:
+        owned = self.resolve_parts(request.owned_part_ids)
+        candidates = await self._call("picker", self._picker.pick(request, owned))
+
+        options = []
+        for index, part_ids in enumerate(candidates, start=1):
+            to_buy = self.resolve_parts(part_ids)
+            options.append(await self.make_option(f"Вариант {index}", owned + to_buy, to_buy))
+        return BuildResponse(owned_parts=owned, options=options)
+
+    async def make_option(self, title: str, parts: list[Part], to_buy: list[Part]) -> BuildOption:
+        report = await self._call("checker", self._checker.check(parts))
+        return BuildOption(
+            title=title,
+            parts=parts,
+            purchase_price=sum(part.price for part in to_buy),
+            report=report,
+        )
+
+    async def _call(self, agent: str, coro: Awaitable[T]) -> T:
+        started = time.perf_counter()
+        try:
+            result = await asyncio.wait_for(coro, timeout=self._timeout_s)
+        except asyncio.TimeoutError as exc:
+            logger.warning("agent=%s timeout after %.1fs", agent, self._timeout_s)
+            raise AgentTimeoutError(f"Агент {agent} не ответил за {self._timeout_s:.0f} с") from exc
+        logger.info("agent=%s ok in %.2fs", agent, time.perf_counter() - started)
+        return result

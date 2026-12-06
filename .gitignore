@@ -231,3 +231,7 @@ frontend/dist/
 .idea/
 .vscode/
 .DS_Store
+
+# Локальные материалы проекта
+/Описание.txt
+/ТЗ.txt

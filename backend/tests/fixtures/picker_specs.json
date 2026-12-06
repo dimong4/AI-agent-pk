@@ -1,0 +1,26 @@
+[
+  {
+    "part_id": "cpu-r5-7600",
+    "socket": "AM5",
+    "section": "Socket",
+    "url": "https://example.com/fixtures/ryzen-7600#socket"
+  },
+  {
+    "part_id": "mb-b650",
+    "socket": "AM5",
+    "section": "CPU socket",
+    "url": "https://example.com/fixtures/b650#socket"
+  },
+  {
+    "part_id": "cpu-i5-12400f",
+    "socket": "LGA1700",
+    "section": "Socket",
+    "url": "https://example.com/fixtures/i5-12400f#socket"
+  },
+  {
+    "part_id": "mb-b760",
+    "socket": "LGA1700",
+    "section": "CPU socket",
+    "url": "https://example.com/fixtures/b760#socket"
+  }
+]

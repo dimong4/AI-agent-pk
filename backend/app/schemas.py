@@ -28,6 +28,10 @@ class Part(BaseModel):
     socket: str | None = None
     spec_url: str | None = None
 
+    @property
+    def normalized_socket(self) -> str | None:
+        return (self.socket or "").strip().upper() or None
+
 
 class BuildRequest(BaseModel):
     budget: int = Field(gt=0, le=10_000_000)

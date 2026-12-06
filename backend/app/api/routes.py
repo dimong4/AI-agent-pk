@@ -4,6 +4,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException
 
+from app.agents.contracts import PickerUnavailableError
 from app.agents.stubs import SocketChecker, StubCatalog, StubPicker
 from app.api.dependencies import get_build_service
 from app.schemas import BuildRequest, BuildResponse, Part, PartCategory
@@ -44,6 +45,8 @@ async def create_build(request: BuildRequest, service: Service) -> BuildResponse
         return await service.build(request)
     except UnknownPartError as exc:
         raise HTTPException(HTTPStatus.UNPROCESSABLE_ENTITY, str(exc)) from exc
+    except PickerUnavailableError as exc:
+        raise HTTPException(HTTPStatus.SERVICE_UNAVAILABLE, str(exc)) from exc
     except AgentTimeoutError as exc:
         raise HTTPException(HTTPStatus.GATEWAY_TIMEOUT, str(exc)) from exc
 

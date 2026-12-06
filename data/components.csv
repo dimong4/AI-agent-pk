@@ -1,0 +1,31 @@
+id,category,tier,name,socket,doc_url
+1,CPU,top,Intel Core i9-14900K,LGA1700,https://www.intel.com/content/www/us/en/products/sku/236773/intel-core-i9-processor-14900k-36m-cache-up-to-6-00-ghz/specifications.html
+2,CPU,top,Intel Core i7-14700K,LGA1700,https://www.intel.com/content/www/us/en/products/sku/236783/intel-core-i7-processor-14700k-33m-cache-up-to-5-60-ghz/specifications.html
+3,CPU,mid,Intel Core i5-14600K,LGA1700,https://www.intel.com/content/www/us/en/products/sku/236799/intel-core-i5-processor-14600k-24m-cache-up-to-5-30-ghz/specifications.html
+4,CPU,mid,Intel Core i5-14400F,LGA1700,https://www.intel.com/content/www/us/en/products/sku/236777/intel-core-i5-processor-14400f-20m-cache-up-to-4-70-ghz/specifications.html
+5,CPU,top,Intel Core Ultra 9 285K,LGA1851,https://www.intel.com/content/www/us/en/products/sku/241060/intel-core-ultra-9-processor-285k-36m-cache-up-to-5-70-ghz/specifications.html
+6,CPU,mid,Intel Core Ultra 5 245K,LGA1851,https://www.intel.com/content/www/us/en/products/sku/241066/intel-core-ultra-5-processor-245k-24m-cache-up-to-5-20-ghz/specifications.html
+7,CPU,top,AMD Ryzen 9 9950X,AM5,https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x.html
+8,CPU,top,AMD Ryzen 7 9800X3D,AM5,https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html
+9,CPU,mid,AMD Ryzen 5 7600X,AM5,https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600x.html
+10,CPU,mid,AMD Ryzen 7 5800X3D,AM4,https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-7-5800x3d.html
+11,Motherboard,top,ASUS ROG MAXIMUS Z790 HERO,LGA1700,https://rog.asus.com/motherboards/rog-maximus/rog-maximus-z790-hero-model/spec/
+12,Motherboard,top,MSI MAG Z790 TOMAHAWK WIFI,LGA1700,https://www.msi.com/Motherboard/MAG-Z790-TOMAHAWK-WIFI/Specification
+13,Motherboard,mid,ASUS TUF GAMING B760-PLUS WIFI,LGA1700,https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b760-plus-wifi/techspec/
+14,Motherboard,mid,Gigabyte B760M AORUS ELITE AX,LGA1700,https://www.gigabyte.com/Motherboard/B760M-AORUS-ELITE-AX-rev-1x/sp
+15,Motherboard,top,ASUS ROG STRIX Z890-F GAMING WIFI,LGA1851,https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-f-gaming-wifi/spec/
+16,Motherboard,mid,MSI PRO B860-P WIFI,LGA1851,https://www.msi.com/Motherboard/PRO-B860-P-WIFI/Specification
+17,Motherboard,top,ASUS ROG CROSSHAIR X870E HERO,AM5,https://rog.asus.com/motherboards/rog-crosshair/rog-crosshair-x870e-hero/spec/
+18,Motherboard,top,MSI MAG X870 TOMAHAWK WIFI,AM5,https://www.msi.com/Motherboard/MAG-X870-TOMAHAWK-WIFI/Specification
+19,Motherboard,mid,Gigabyte B650 AORUS ELITE AX,AM5,https://www.gigabyte.com/Motherboard/B650-AORUS-ELITE-AX-rev-10-11/sp
+20,Motherboard,mid,MSI B550-A PRO,AM4,https://www.msi.com/Motherboard/B550-A-PRO/Specification
+21,GPU,top,NVIDIA GeForce RTX 4090,,https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/
+22,GPU,top,NVIDIA GeForce RTX 4080 SUPER,,https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4080-family/
+23,GPU,top,NVIDIA GeForce RTX 4070 Ti SUPER,,https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/
+24,GPU,mid,NVIDIA GeForce RTX 4070 SUPER,,https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/
+25,GPU,mid,NVIDIA GeForce RTX 4060 Ti,,https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/
+26,GPU,mid,NVIDIA GeForce RTX 4060,,https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/
+27,GPU,top,AMD Radeon RX 7900 XTX,,https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html
+28,GPU,top,AMD Radeon RX 7900 XT,,https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xt.html
+29,GPU,mid,AMD Radeon RX 7800 XT,,https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7800-xt.html
+30,GPU,mid,AMD Radeon RX 7700 XT,,https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7700-xt.html

@@ -21,6 +21,7 @@ class MixedCaseCatalog(StubCatalog):
 
 @pytest.fixture
 def picker_client(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv("API_PASSWORD", "test-api-password")
     monkeypatch.setenv("CATALOG_CLASS", "app.agents.stubs:StubCatalog")
     monkeypatch.setenv("CHECKER_CLASS", "app.agents.stubs:SocketChecker")
     monkeypatch.setenv("PICKER_CLASS", "app.agents.picker:RagPicker")
@@ -28,7 +29,7 @@ def picker_client(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setenv("PICKER_USE_YANDEX", "false")
     get_settings.cache_clear()
     get_build_service.cache_clear()
-    with TestClient(app) as client:
+    with TestClient(app, headers={"Authorization": "Bearer test-api-password"}) as client:
         yield client
     get_build_service.cache_clear()
     get_settings.cache_clear()

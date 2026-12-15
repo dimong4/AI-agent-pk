@@ -27,6 +27,7 @@ class Part(BaseModel):
     price: float = Field(ge=0)
     socket: str | None = None
     spec_url: str | None = None
+    price_source: str | None = None
 
     @property
     def normalized_socket(self) -> str | None:

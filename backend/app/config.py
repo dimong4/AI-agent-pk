@@ -4,11 +4,16 @@ from pathlib import Path
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+BACKEND_ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
+
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(env_file=(BACKEND_ENV_FILE, ".env"), extra="ignore")
 
-    catalog_class: str = "app.agents.stubs:StubCatalog"
+    api_password: SecretStr | None = None
+
+    catalog_class: str = "app.agents.catalog:CsvCatalog"
+    catalog_csv_path: Path | None = None
     picker_class: str = "app.agents.stubs:StubPicker"
     checker_class: str = "app.agents.stubs:SocketChecker"
 

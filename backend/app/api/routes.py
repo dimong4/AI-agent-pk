@@ -6,11 +6,12 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from app.agents.contracts import PickerUnavailableError
 from app.agents.stubs import SocketChecker, StubCatalog, StubPicker
+from app.api.auth import require_api_password
 from app.api.dependencies import get_build_service
 from app.schemas import BuildRequest, BuildResponse, Part, PartCategory
 from app.services.build_service import AgentTimeoutError, BuildService, UnknownPartError
 
-router = APIRouter(prefix="/api")
+router = APIRouter(prefix="/api", dependencies=[Depends(require_api_password)])
 
 Service = Annotated[BuildService, Depends(get_build_service)]
 

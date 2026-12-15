@@ -5,6 +5,7 @@
 
 from collections.abc import Iterable
 
+from app.agents.contracts import Catalog
 from app.schemas import (
     BuildRequest,
     CheckStatus,
@@ -69,14 +70,18 @@ class StubCatalog:
 class StubPicker:
     """Детерминированный подбор: эконом-вариант и вариант «под сокет процессора»."""
 
-    def __init__(self, catalog: StubCatalog | None = None) -> None:
+    def __init__(self, catalog: Catalog | None = None) -> None:
         self._catalog = catalog or StubCatalog()
 
     async def pick(self, request: BuildRequest, owned: list[Part]) -> list[list[str]]:
         owned_categories = {part.category for part in owned}
         missing = [c for c in REQUIRED_CATEGORIES if c not in owned_categories]
 
-        cheapest = [min(self._catalog.list_parts(c), key=lambda p: p.price).id for c in missing]
+        cheapest = [
+            min(parts, key=lambda p: p.price).id
+            for c in missing
+            if (parts := self._catalog.list_parts(c))
+        ]
         return [cheapest, self._pick_matching_socket(owned, missing)]
 
     def _pick_matching_socket(self, owned: list[Part], missing: list[PartCategory]) -> list[str]:
@@ -84,6 +89,8 @@ class StubPicker:
         picked: list[str] = []
         for category in missing:
             candidates = self._catalog.list_parts(category)
+            if not candidates:
+                continue
             if socket:
                 candidates = [p for p in candidates if p.socket in (None, socket)] or candidates
             best = max(candidates, key=lambda p: p.price)

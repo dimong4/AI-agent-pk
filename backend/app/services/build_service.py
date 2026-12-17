@@ -5,7 +5,12 @@ from collections.abc import Awaitable
 from typing import TypeVar
 
 from app.agents.contracts import Catalog, Checker, Picker
-from app.schemas import BuildOption, BuildRequest, BuildResponse, Part
+from app.agents.full_builder import (
+    check_full_compatibility,
+    explain_empty_full_build,
+    pick_full_builds,
+)
+from app.schemas import BuildOption, BuildRequest, BuildResponse, Currency, Part
 
 logger = logging.getLogger(__name__)
 
@@ -48,6 +53,9 @@ class BuildService:
 
     async def build(self, request: BuildRequest) -> BuildResponse:
         owned = self.resolve_parts(request.owned_part_ids)
+        if request.full_build:
+            return await self._build_full(request, owned)
+
         candidates = await self._call("picker", self._picker.pick(request, owned))
 
         options = []
@@ -61,6 +69,56 @@ class BuildService:
                 message = explainer(request, owned)
             if not message:
                 message = "Подходящих вариантов сборки не найдено."
+        return BuildResponse(owned_parts=owned, options=options, message=message)
+
+    async def _build_full(self, request: BuildRequest, owned: list[Part]) -> BuildResponse:
+        """Подбор полной 7-детальной сборки (CPU, плата, RAM, GPU, БП, корпус, SSD)."""
+        if owned:
+            owned_report = check_full_compatibility(owned)
+            if not owned_report.is_compatible:
+                return BuildResponse(
+                    owned_parts=owned,
+                    options=[
+                        BuildOption(
+                            title="Вариант 1",
+                            parts=owned,
+                            purchase_price=0.0,
+                            report=owned_report,
+                        )
+                    ],
+                )
+
+        if request.currency != Currency.RUB:
+            return BuildResponse(
+                owned_parts=owned,
+                options=[],
+                message=(
+                    f"Полный подбор поддерживает только бюджет в рублях (RUB), "
+                    f"передана валюта {request.currency.value}."
+                ),
+            )
+
+        plan = pick_full_builds(
+            catalog=self._catalog,
+            budget_rub=request.budget,
+            owned=owned,
+        )
+        owned_ids = {p.id for p in owned}
+        options: list[BuildOption] = []
+        for index, part_ids in enumerate(plan.candidate_id_lists, start=1):
+            all_parts = self.resolve_parts(part_ids)
+            to_buy = [p for p in all_parts if p.id not in owned_ids]
+            report = check_full_compatibility(all_parts)
+            options.append(
+                BuildOption(
+                    title=f"Вариант {index}",
+                    parts=all_parts,
+                    purchase_price=sum(p.price for p in to_buy),
+                    report=report,
+                )
+            )
+
+        message = None if options else explain_empty_full_build(request, owned, plan)
         return BuildResponse(owned_parts=owned, options=options, message=message)
 
     async def make_option(self, title: str, parts: list[Part], to_buy: list[Part]) -> BuildOption:

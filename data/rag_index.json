@@ -1,0 +1,677 @@
+[
+  {
+    "chunk_id": "01_intel_lga1700_cpus-p1",
+    "doc_id": "01_intel_lga1700_cpus",
+    "doc_title": "Процессоры Intel Core 14-го поколения (LGA1700)",
+    "page": 1,
+    "section": "Сокет LGA1700 и совместимость чипсетов",
+    "url": "https://www.intel.com/content/www/us/en/products/sku/236773/intel-core-i9-processor-14900k-36m-cache-up-to-6-00-ghz/specifications.html",
+    "text": "Все настольные процессоры Intel Core 14-го поколения (Raptor Lake Refresh), включая Intel Core i9-14900K, Intel Core i7-14700K, Intel Core i5-14600K и Intel Core i5-14400F, используют разъём (сокет) LGA1700. Они совместимы с материнскими платами на чипсетах Intel 700-й серии (Z790, B760) и 600-й серии (при обновлении BIOS). Процессоры LGA1700 физически и электрически несовместимы с сокетами LGA1851, AM5 и AM4."
+  },
+  {
+    "chunk_id": "01_intel_lga1700_cpus-p2",
+    "doc_id": "01_intel_lga1700_cpus",
+    "doc_title": "Процессоры Intel Core 14-го поколения (LGA1700)",
+    "page": 2,
+    "section": "Подсистема памяти DDR4 и DDR5",
+    "url": "https://www.intel.com/content/www/us/en/products/sku/236773/intel-core-i9-processor-14900k-36m-cache-up-to-6-00-ghz/specifications.html",
+    "text": "Контроллер памяти процессоров LGA1700 14-го поколения поддерживает как DDR5 (официально до 5600 МТ/с), так и DDR4 (до 3200 МТ/с). Конкретный тип поддерживаемой оперативной памяти определяется исключительно моделью материнской платы: плата с разъёмами DDR5 не принимает модули DDR4 и наоборот. Для раскрытия потенциала моделей K-серии (14600K, 14700K, 14900K) рекомендуется двухканальный комплект DDR5 32GB (2x16GB)."
+  },
+  {
+    "chunk_id": "01_intel_lga1700_cpus-p3",
+    "doc_id": "01_intel_lga1700_cpus",
+    "doc_title": "Процессоры Intel Core 14-го поколения (LGA1700)",
+    "page": 3,
+    "section": "Энергопотребление (PL1/PL2) и требования к VRM",
+    "url": "https://www.intel.com/content/www/us/en/products/sku/236773/intel-core-i9-processor-14900k-36m-cache-up-to-6-00-ghz/specifications.html",
+    "text": "Intel Core i9-14900K (24 ядра / 32 потока) имеет базовый теплопакет PBP 125 Вт и максимальный турбо-пакет MTP (PL2) до 253 Вт. Intel Core i7-14700K (20 ядер / 28 потоков) также потребляет до 253 Вт в режиме Turbo Boost. Intel Core i5-14600K (14 ядер) укладывается в 181 Вт PL2, а энергоэффективный Intel Core i5-14400F (10 ядер / 16 потоков, без встроенного GPU) имеет PBP 65 Вт и PL2 148 Вт. Для i9-14900K и i7-14700K требуются платы уровня Z790 с усиленной подсистемой питания VRM, тогда как i5-14400F и i5-14600K уверенно работают на платах B760."
+  },
+  {
+    "chunk_id": "01_intel_lga1700_cpus-p4",
+    "doc_id": "01_intel_lga1700_cpus",
+    "doc_title": "Процессоры Intel Core 14-го поколения (LGA1700)",
+    "page": 4,
+    "section": "Линии PCIe и встроенная графика",
+    "url": "https://www.intel.com/content/www/us/en/products/sku/236773/intel-core-i9-processor-14900k-36m-cache-up-to-6-00-ghz/specifications.html",
+    "text": "Процессоры LGA1700 14-го поколения предоставляют 16 линий PCIe 5.0/4.0 для дискретной видеокарты и 4 линии PCIe 4.0 напрямую от процессора для основного накопителя M.2 NVMe. Модели с индексом K (14900K, 14700K, 14600K) оснащены встроенной графикой Intel UHD Graphics 770. Модели с индексом F (Intel Core i5-14400F) лишены встроенного графического ядра и обязательно требуют установки дискретной видеокарты для вывода изображения."
+  },
+  {
+    "chunk_id": "01_intel_lga1700_cpus-p5",
+    "doc_id": "01_intel_lga1700_cpus",
+    "doc_title": "Процессоры Intel Core 14-го поколения (LGA1700)",
+    "page": 5,
+    "section": "Позиционирование моделей из каталога",
+    "url": "https://www.intel.com/content/www/us/en/products/sku/236773/intel-core-i9-processor-14900k-36m-cache-up-to-6-00-ghz/specifications.html",
+    "text": "Intel Core i5-14400F (17 473 ₽) — оптимальная база для бюджетных и среднебюджетных игровых сборок (1080p/1440p) с видеокартами уровня RTX 4060 / RX 7700 XT. Intel Core i5-14600K (27 999 ₽) подходит для высокочастотного гейминга 1440p и стриминга. Intel Core i7-14700K (44 700 ₽) и Intel Core i9-14900K (50 990 ₽) ориентированы на тяжёлые рабочие нагрузки (рендеринг, компиляция, монтаж 4K) и топовые видеокарты RTX 4080 SUPER / RTX 4090."
+  },
+  {
+    "chunk_id": "02_intel_lga1851_cpus-p1",
+    "doc_id": "02_intel_lga1851_cpus",
+    "doc_title": "Процессоры Intel Core Ultra Series 2 (LGA1851)",
+    "page": 1,
+    "section": "Новый сокет LGA1851",
+    "url": "https://www.intel.com/content/www/us/en/products/sku/241060/intel-core-ultra-9-processor-285k-36m-cache-up-to-5-70-ghz/specifications.html",
+    "text": "Процессоры Intel Core Ultra 200S (Arrow Lake), представленные в каталоге моделями Intel Core Ultra 9 285K и Intel Core Ultra 5 245K, используют новый сокет LGA1851. Несмотря на схожие внешние габариты с LGA1700, ключевые вырезы и электрическая разводка изменены: установка процессоров LGA1851 в платы LGA1700 невозможна и приводит к конфликту сокетов."
+  },
+  {
+    "chunk_id": "02_intel_lga1851_cpus-p2",
+    "doc_id": "02_intel_lga1851_cpus",
+    "doc_title": "Процессоры Intel Core Ultra Series 2 (LGA1851)",
+    "page": 2,
+    "section": "Только память DDR5 и контроллер памяти",
+    "url": "https://www.intel.com/content/www/us/en/products/sku/241060/intel-core-ultra-9-processor-285k-36m-cache-up-to-5-70-ghz/specifications.html",
+    "text": "Платформа LGA1851 полностью отказалась от поддержки DDR4. Оба процессора — Core Ultra 9 285K (24 ядра) и Core Ultra 5 245K (14 ядер) — работают исключительно с модулями памяти DDR5 (поддержка до 6400 МТ/с JEDEC и выше через XMP). Использование комплектов DDR4 (например, Kingston FURY Beast DDR4) с платформой LGA1851 невозможно."
+  },
+  {
+    "chunk_id": "02_intel_lga1851_cpus-p3",
+    "doc_id": "02_intel_lga1851_cpus",
+    "doc_title": "Процессоры Intel Core Ultra Series 2 (LGA1851)",
+    "page": 3,
+    "section": "Энергоэффективность и теплопакет",
+    "url": "https://www.intel.com/content/www/us/en/products/sku/241060/intel-core-ultra-9-processor-285k-36m-cache-up-to-5-70-ghz/specifications.html",
+    "text": "Архитектура Arrow Lake значительно снизила энергопотребление под нагрузкой по сравнению с 14-м поколением. Intel Core Ultra 5 245K имеет базовый TDP 125 Вт и максимальный турбо-пакет 159 Вт, что делает его холодным и удобным для среднебюджетных плат на чипсете B860. Intel Core Ultra 9 285K имеет базовую мощность 125 Вт и пиковую до 250 Вт, требуя качественного охлаждения и платы Z890."
+  },
+  {
+    "chunk_id": "02_intel_lga1851_cpus-p4",
+    "doc_id": "02_intel_lga1851_cpus",
+    "doc_title": "Процессоры Intel Core Ultra Series 2 (LGA1851)",
+    "page": 4,
+    "section": "Линии PCIe 5.0 и встроенный NPU",
+    "url": "https://www.intel.com/content/www/us/en/products/sku/241060/intel-core-ultra-9-processor-285k-36m-cache-up-to-5-70-ghz/specifications.html",
+    "text": "Платформа LGA1851 выделяет от процессора 20 линий PCIe 5.0 (16 для видеокарты + 4 для сверхбыстрого M.2 NVMe) и 4 линии PCIe 4.0. Оба процессора оснащены встроенным нейропроцессором Intel AI Boost (NPU) и встроенной графикой Intel Graphics с поддержкой аппаратного кодирования AV1."
+  },
+  {
+    "chunk_id": "02_intel_lga1851_cpus-p5",
+    "doc_id": "02_intel_lga1851_cpus",
+    "doc_title": "Процессоры Intel Core Ultra Series 2 (LGA1851)",
+    "page": 5,
+    "section": "Сценарии применения Core Ultra 5 245K и Ultra 9 285K",
+    "url": "https://www.intel.com/content/www/us/en/products/sku/241060/intel-core-ultra-9-processor-285k-36m-cache-up-to-5-70-ghz/specifications.html",
+    "text": "Intel Core Ultra 5 245K (18 990 ₽) в паре с MSI PRO B860-P WIFI (20 017 ₽) формирует современную среднебюджетную платформу за 39 007 ₽ с прямым заделом под апгрейд и низким нагревом. Intel Core Ultra 9 285K (54 990 ₽) рассчитан на рабочие станции для монтажа, 3D-визуализации и флагманских игровых систем в паре с ASUS ROG STRIX Z890-F GAMING WIFI."
+  },
+  {
+    "chunk_id": "03_amd_am5_am4_cpus-p1",
+    "doc_id": "03_amd_am5_am4_cpus",
+    "doc_title": "Процессоры AMD Ryzen (AM5 и AM4)",
+    "page": 1,
+    "section": "Платформы AM5 и AM4 — границы совместимости",
+    "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600x.html",
+    "text": "В каталоге представлены процессоры AMD двух разных поколений и сокетов: AMD Ryzen 9 9950X, AMD Ryzen 7 9800X3D и AMD Ryzen 5 7600X используют сокет AM5, тогда как AMD Ryzen 7 5800X3D использует предыдущий сокет AM4. Сокеты AM5 (LGA1718) и AM4 (PGA1331) механически и электрически несовместимы: процессор AM5 нельзя установить в плату AM4 (например, MSI B550-A PRO) или LGA1700."
+  },
+  {
+    "chunk_id": "03_amd_am5_am4_cpus-p2",
+    "doc_id": "03_amd_am5_am4_cpus",
+    "doc_title": "Процессоры AMD Ryzen (AM5 и AM4)",
+    "page": 2,
+    "section": "Требования к оперативной памяти",
+    "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600x.html",
+    "text": "Все процессоры AM5 (Ryzen 5 7600X, Ryzen 7 9800X3D, Ryzen 9 9950X) работают исключительно с памятью DDR5 (оптимально 2x16GB DDR5 6000 МТ/с с профилем EXPO). Процессор AMD Ryzen 7 5800X3D (сокет AM4) поддерживает только память DDR4 (оптимально 2x16GB DDR4 3200–3600 МТ/с). Несоответствие поколения памяти делает сборку неработоспособной."
+  },
+  {
+    "chunk_id": "03_amd_am5_am4_cpus-p3",
+    "doc_id": "03_amd_am5_am4_cpus",
+    "doc_title": "Процессоры AMD Ryzen (AM5 и AM4)",
+    "page": 3,
+    "section": "Энергопотребление и технология 3D V-Cache",
+    "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600x.html",
+    "text": "AMD Ryzen 5 7600X (6 ядер / 12 потоков) имеет TDP 105 Вт (PPT до 142 Вт) и отлично работает даже на платах B650 среднего класса. AMD Ryzen 7 9800X3D (8 ядер / 16 потоков, TDP 120 Вт, PPT до 162 Вт) оснащён 96 МБ кэша L3 (3D V-Cache второго поколения), что делает его лидером для высокочастотного гейминга 1080p/1440p/4K. AMD Ryzen 9 9950X (16 ядер / 32 потока, TDP 170 Вт, PPT до 230 Вт) предназначен для тяжёлых вычислений, компиляции и 3D-рендеринга."
+  },
+  {
+    "chunk_id": "03_amd_am5_am4_cpus-p4",
+    "doc_id": "03_amd_am5_am4_cpus",
+    "doc_title": "Процессоры AMD Ryzen (AM5 и AM4)",
+    "page": 4,
+    "section": "Линии PCIe и встроенная графика на AM5/AM4",
+    "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600x.html",
+    "text": "Процессоры Ryzen 7000 и 9000 на AM5 предоставляют 24 доступные линии PCIe 5.0 от CPU (16 для GPU + 4+4 для двух M.2 NVMe) и оснащены базовой встроенной графикой Radeon Graphics для диагностики и вывода изображения. Процессор Ryzen 7 5800X3D на AM4 работает по шине PCIe 4.0 и не имеет встроенного видеоядра."
+  },
+  {
+    "chunk_id": "03_amd_am5_am4_cpus-p5",
+    "doc_id": "03_amd_am5_am4_cpus",
+    "doc_title": "Процессоры AMD Ryzen (AM5 и AM4)",
+    "page": 5,
+    "section": "Выбор процессора AMD в каталоге",
+    "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600x.html",
+    "text": "AMD Ryzen 5 7600X (17 990 ₽) в паре с Gigabyte B650 AORUS ELITE AX (18 799 ₽) составляет сбалансированную игровую основу за 36 789 ₽ с перспективой апгрейда на AM5. Ryzen 7 5800X3D (39 000 ₽) оправдан прежде всего при наличии готовой платы AM4 (MSI B550-A PRO) и памяти DDR4, но невыгоден при сборке с нуля по сравнению с AM5. Ryzen 7 9800X3D (43 990 ₽) и Ryzen 9 9950X (45 990 ₽) — флагманы для игр и рабочих станций соответственно."
+  },
+  {
+    "chunk_id": "04_motherboards_lga1700_lga1851-p1",
+    "doc_id": "04_motherboards_lga1700_lga1851",
+    "doc_title": "Материнские платы Intel (LGA1700 и LGA1851)",
+    "page": 1,
+    "section": "ASUS TUF GAMING B760-PLUS WIFI (LGA1700)",
+    "url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b760-plus-wifi/techspec/",
+    "text": "Модель среднего класса на чипсете Intel B760, сокет LGA1700, форм-фактор стандартный ATX (305 x 244 мм). Оснащена 4 слотами памяти DDR5 (до 192 ГБ, поддержка XMP до 7200 МТ/с), 3 слотами M.2 PCIe 4.0 x4, одним слотом PCIe 5.0 x16 для видеокарты, встроенным Wi-Fi 6 и сетью 2.5Gb Ethernet. Подходит для i5-14400F и i5-14600K; для разблокированного i9-14900K под длительной полной нагрузкой предпочтительнее Z790."
+  },
+  {
+    "chunk_id": "04_motherboards_lga1700_lga1851-p2",
+    "doc_id": "04_motherboards_lga1700_lga1851",
+    "doc_title": "Материнские платы Intel (LGA1700 и LGA1851)",
+    "page": 2,
+    "section": "Gigabyte B760M AORUS ELITE AX (LGA1700)",
+    "url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b760-plus-wifi/techspec/",
+    "text": "Компактная материнская плата форм-фактора Micro-ATX (244 x 244 мм) на чипсете B760 с сокетом LGA1700. Поддерживает исключительно память DDR5 (4 слота DIMM), имеет 2 слота M.2 PCIe 4.0 x4, слот PCIe 4.0 x16 с усилением и Wi-Fi 6E. Совместима со всеми корпусами стандартов ATX и Micro-ATX."
+  },
+  {
+    "chunk_id": "04_motherboards_lga1700_lga1851-p3",
+    "doc_id": "04_motherboards_lga1700_lga1851",
+    "doc_title": "Материнские платы Intel (LGA1700 и LGA1851)",
+    "page": 3,
+    "section": "Топовые платы LGA1700 — ASUS ROG MAXIMUS Z790 HERO и MSI MAG Z790 TOMAHAWK WIFI",
+    "url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b760-plus-wifi/techspec/",
+    "text": "Обе платы выполнены в форм-факторе ATX, имеют сокет LGA1700 и работают с памятью DDR5. MSI MAG Z790 TOMAHAWK WIFI (25 599 ₽) предлагает мощный VRM (16+1+1 фаз 90A) и 4 слота M.2 PCIe 4.0 — оптимальный выбор для i7-14700K и i9-14900K. ASUS ROG MAXIMUS Z790 HERO (55 000 ₽) добавляет поддержку PCIe 5.0 M.2, Thunderbolt 4 и усиленную систему охлаждения цепей питания для экстремальных рабочих станций."
+  },
+  {
+    "chunk_id": "04_motherboards_lga1700_lga1851-p4",
+    "doc_id": "04_motherboards_lga1700_lga1851",
+    "doc_title": "Материнские платы Intel (LGA1700 и LGA1851)",
+    "page": 4,
+    "section": "Платы LGA1851 — ASUS ROG STRIX Z890-F GAMING WIFI и MSI PRO B860-P WIFI",
+    "url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b760-plus-wifi/techspec/",
+    "text": "Обе модели оснащены сокетом LGA1851, форм-фактором ATX и поддерживают только оперативную память DDR5. MSI PRO B860-P WIFI (20 017 ₽) предназначена для Intel Core Ultra 5 245K, оснащена Wi-Fi 7, PCIe 5.0 x16 и тремя слотами M.2 (один PCIe 5.0 + два PCIe 4.0). ASUS ROG STRIX Z890-F GAMING WIFI (34 402 ₽) ориентирована на Core Ultra 9 285K, предлагая усиленный VRM, 5 слотов M.2 и расширенные интерфейсы Thunderbolt 4."
+  },
+  {
+    "chunk_id": "04_motherboards_lga1700_lga1851-p5",
+    "doc_id": "04_motherboards_lga1700_lga1851",
+    "doc_title": "Материнские платы Intel (LGA1700 и LGA1851)",
+    "page": 5,
+    "section": "Проверка форм-фактора и типа памяти для плат Intel",
+    "url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b760-plus-wifi/techspec/",
+    "text": "Все перечисленные в каталоге платы Intel (LGA1700 и LGA1851) используют слоты оперативной памяти DDR5. Модули DDR4 из каталога (Kingston FURY Beast DDR4, Corsair Vengeance LPX DDR4) физически не подходят ни к одной из этих плат. Все платы форм-фактора ATX требуют корпус с поддержкой ATX (все 5 корпусов каталога поддерживают ATX и Micro-ATX)."
+  },
+  {
+    "chunk_id": "05_motherboards_am5_am4-p1",
+    "doc_id": "05_motherboards_am5_am4",
+    "doc_title": "Материнские платы AMD (AM5 и AM4)",
+    "page": 1,
+    "section": "Gigabyte B650 AORUS ELITE AX (AM5)",
+    "url": "https://www.gigabyte.com/Motherboard/B650-AORUS-ELITE-AX-rev-10-11/sp",
+    "text": "Материнская плата форм-фактора ATX на чипсете AMD B650, сокет AM5. Поддерживает процессоры Ryzen 7000 и 9000 (включая Ryzen 5 7600X и Ryzen 7 9800X3D; для 9000-й серии может потребоваться обновление BIOS через Q-Flash Plus). Оснащена 4 слотами DDR5, тремя слотами M.2 (1x PCIe 5.0 + 2x PCIe 4.0), мощным 14+2+1 VRM и Wi-Fi 6E. Оптимальный баланс цены (18 799 ₽) и возможностей."
+  },
+  {
+    "chunk_id": "05_motherboards_am5_am4-p2",
+    "doc_id": "05_motherboards_am5_am4",
+    "doc_title": "Материнские платы AMD (AM5 и AM4)",
+    "page": 2,
+    "section": "MSI MAG X870 TOMAHAWK WIFI (AM5)",
+    "url": "https://www.gigabyte.com/Motherboard/B650-AORUS-ELITE-AX-rev-10-11/sp",
+    "text": "Плата верхне-среднего уровня на чипсете X870, сокет AM5, форм-фактор ATX. Нативно поддерживает процессоры Ryzen 9000 из коробки, оснащена памятью DDR5, двумя портами USB4 (40 Гбит/с), Wi-Fi 7, PCIe 5.0 x16 для видеокарты и 4 слотами M.2. Рекомендуется для сборок с Ryzen 7 9800X3D и Ryzen 9 9950X."
+  },
+  {
+    "chunk_id": "05_motherboards_am5_am4-p3",
+    "doc_id": "05_motherboards_am5_am4",
+    "doc_title": "Материнские платы AMD (AM5 и AM4)",
+    "page": 3,
+    "section": "ASUS ROG CROSSHAIR X870E HERO (AM5)",
+    "url": "https://www.gigabyte.com/Motherboard/B650-AORUS-ELITE-AX-rev-10-11/sp",
+    "text": "Флагманская материнская плата ATX на чипсете X870E, сокет AM5, память DDR5. Оснащена 18+2+2 фазами питания (110A), пятью слотами M.2 (три из которых PCIe 5.0 x4), двумя портами USB4 и 5Gb + 2.5Gb LAN. Ориентирована на бескомпромиссные рабочие станции с Ryzen 9 9950X и RTX 4090."
+  },
+  {
+    "chunk_id": "05_motherboards_am5_am4-p4",
+    "doc_id": "05_motherboards_am5_am4",
+    "doc_title": "Материнские платы AMD (AM5 и AM4)",
+    "page": 4,
+    "section": "MSI B550-A PRO (AM4)",
+    "url": "https://www.gigabyte.com/Motherboard/B650-AORUS-ELITE-AX-rev-10-11/sp",
+    "text": "Проверенная материнская плата форм-фактора ATX на чипсете AMD B550, сокет AM4. Поддерживает процессоры Ryzen 5000 (включая AMD Ryzen 7 5800X3D). В отличие от плат AM5, оснащена 4 слотами памяти DDR4 (до 128 ГБ), двумя слотами M.2 (один PCIe 4.0 x4 + один PCIe 3.0 x4) и слотом PCIe 4.0 x16. Совместима только с DDR4 (Kingston FURY Beast DDR4, Corsair Vengeance LPX DDR4)."
+  },
+  {
+    "chunk_id": "05_motherboards_am5_am4-p5",
+    "doc_id": "05_motherboards_am5_am4",
+    "doc_title": "Материнские платы AMD (AM5 и AM4)",
+    "page": 5,
+    "section": "Сводная матрица сокетов и памяти плат AMD",
+    "url": "https://www.gigabyte.com/Motherboard/B650-AORUS-ELITE-AX-rev-10-11/sp",
+    "text": "Для сборок на сокете AM5 (Gigabyte B650 AORUS ELITE AX, MSI MAG X870 TOMAHAWK WIFI, ASUS ROG CROSSHAIR X870E HERO) обязательна память DDR5. Для сборки на сокете AM4 (MSI B550-A PRO) обязательна память DDR4. Установка DDR4 в плату AM5 или DDR5 в плату AM4 невозможна из-за разного положения ключа в слоте DIMM."
+  },
+  {
+    "chunk_id": "06_ddr5_ddr4_memory_guide-p1",
+    "doc_id": "06_ddr5_ddr4_memory_guide",
+    "doc_title": "Оперативная память DDR5 и DDR4 — совместимость и подбор",
+    "page": 1,
+    "section": "Физическая и электрическая несовместимость DDR4 и DDR5",
+    "url": "https://www.xpg.com/us/xpg/lancer-ddr5-dram-module",
+    "text": "Модули DDR5 и DDR4 имеют одинаковое количество контактов (288 pin UDIMM для настольных ПК), однако вырез-ключ на печатной плате смещён, а схема питания перенесена на сам модуль (PMIC на DDR5). Установка DDR4 в слот DDR5 или DDR5 в слот DDR4 физически невозможна. Материнские платы из каталога на LGA1700, LGA1851 и AM5 поддерживают DDR5, а MSI B550-A PRO (AM4) — только DDR4."
+  },
+  {
+    "chunk_id": "06_ddr5_ddr4_memory_guide-p2",
+    "doc_id": "06_ddr5_ddr4_memory_guide",
+    "doc_title": "Оперативная память DDR5 и DDR4 — совместимость и подбор",
+    "page": 2,
+    "section": "Комплекты DDR5 из каталога (32 ГБ 2x16GB)",
+    "url": "https://www.xpg.com/us/xpg/lancer-ddr5-dram-module",
+    "text": "ADATA XPG Lancer Blade 32GB (2x16GB) DDR5 (12 990 ₽) — низкопрофильный комплект DDR5-6000 CL30 (высота 33.8 мм), универсальный вариант для LGA1700/LGA1851/AM5 с поддержкой XMP 3.0 и AMD EXPO. ADATA XPG Lancer RGB 32GB (2x16GB) DDR5 (13 990 ₽) — аналогичные характеристики с ARGB-подсветкой (высота 40 мм). G.Skill Trident Z5 RGB 32GB (2x16GB) DDR5 (19 990 ₽) — высокочастотный комплект (6400+ МТ/с) для флагманских платформ Z790/Z890/X870E."
+  },
+  {
+    "chunk_id": "06_ddr5_ddr4_memory_guide-p3",
+    "doc_id": "06_ddr5_ddr4_memory_guide",
+    "doc_title": "Оперативная память DDR5 и DDR4 — совместимость и подбор",
+    "page": 3,
+    "section": "Комплекты DDR4 из каталога (32 ГБ 2x16GB)",
+    "url": "https://www.xpg.com/us/xpg/lancer-ddr5-dram-module",
+    "text": "Kingston FURY Beast 32GB (2x16GB) DDR4 (8 990 ₽) и Corsair Vengeance LPX 32GB (2x16GB) DDR4 (9 990 ₽) — двухканальные комплекты DDR4-3200 CL16 с низким профилем радиаторов. В текущем каталоге эти комплекты совместимы с платформой AM4 (MSI B550-A PRO + AMD Ryzen 7 5800X3D)."
+  },
+  {
+    "chunk_id": "06_ddr5_ddr4_memory_guide-p4",
+    "doc_id": "06_ddr5_ddr4_memory_guide",
+    "doc_title": "Оперативная память DDR5 и DDR4 — совместимость и подбор",
+    "page": 4,
+    "section": "Двухканальный режим и объём 32 ГБ",
+    "url": "https://www.xpg.com/us/xpg/lancer-ddr5-dram-module",
+    "text": "Все 5 комплектов в каталоге поставляются в конфигурации 2x16GB (суммарно 32 ГБ), что обеспечивает работу контроллера памяти в двухканальном режиме (Dual Channel) без излишней нагрузки на контроллер при установке 4 модулей. Объём 32 ГБ является актуальным стандартом для современных игр (1440p/4K), стриминга, работы с IDE и базового монтажа."
+  },
+  {
+    "chunk_id": "06_ddr5_ddr4_memory_guide-p5",
+    "doc_id": "06_ddr5_ddr4_memory_guide",
+    "doc_title": "Оперативная память DDR5 и DDR4 — совместимость и подбор",
+    "page": 5,
+    "section": "Рекомендации по выбору частоты и профилей",
+    "url": "https://www.xpg.com/us/xpg/lancer-ddr5-dram-module",
+    "text": "Для процессоров AMD Ryzen 7000/9000 (AM5) оптимальной точкой баланса цены, задержек и стабильности контроллера является DDR5-6000 CL30 (EXPO). Для Intel Core 14-го поколения и Core Ultra 200S отлично подходят модули DDR5-6000 и DDR5-6400 (XMP 3.0)."
+  },
+  {
+    "chunk_id": "07_nvidia_rtx40_gpus-p1",
+    "doc_id": "07_nvidia_rtx40_gpus",
+    "doc_title": "Видеокарты NVIDIA GeForce RTX 40-й серии",
+    "page": 1,
+    "section": "NVIDIA GeForce RTX 4090 (24 ГБ GDDR6X)",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/",
+    "text": "Флагманская видеокарта для 4K-гейминга с трассировкой лучей, 3D-рендеринга и локального запуска крупных ML/LLM-моделей. Типичное энергопотребление (TGP) — 450 Вт, рекомендуемый блок питания — не менее 850 Вт (предпочтительно ATX 3.0/3.1 с кабелем 12VHPWR / 12V-2x6). Типичная длина 3-слотовых/3.5-слотовых исполнений — 336–358 мм, поэтому требуется просторный корпус (например, Lian Li Lancool 216 до 392 мм, DeepCool CH560 до 380 мм, Cougar Duoface Pro RGB до 390 мм или NZXT H5 Flow 2024 до 365 мм)."
+  },
+  {
+    "chunk_id": "07_nvidia_rtx40_gpus-p2",
+    "doc_id": "07_nvidia_rtx40_gpus",
+    "doc_title": "Видеокарты NVIDIA GeForce RTX 40-й серии",
+    "page": 2,
+    "section": "NVIDIA GeForce RTX 4080 SUPER (16 ГБ GDDR6X)",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/",
+    "text": "Высокопроизводительная карта для 4K 60–144 Гц и ультра-настроек в 1440p. TGP составляет 320 Вт, рекомендуемый блок питания — от 750 Вт (оптимально 850 Вт ATX 3.1 с нативным разъёмом 12VHPWR). Типичная длина нереференсных версий — 310–342 мм."
+  },
+  {
+    "chunk_id": "07_nvidia_rtx40_gpus-p3",
+    "doc_id": "07_nvidia_rtx40_gpus",
+    "doc_title": "Видеокарты NVIDIA GeForce RTX 40-й серии",
+    "page": 3,
+    "section": "NVIDIA GeForce RTX 4070 Ti SUPER (16 ГБ) и RTX 4070 SUPER (12 ГБ)",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/",
+    "text": "RTX 4070 Ti SUPER (95 000 ₽, TGP 285 Вт, 16 ГБ GDDR6X) оптимальна для 1440p 144–240 Гц и начального 4K/ML. Требует БП от 700–750 Вт. RTX 4070 SUPER (79 990 ₽, TGP 220 Вт, 12 ГБ GDDR6X) — золотой стандарт для 1440p 144 Гц; рекомендуемый БП от 650–700 Вт, длина 245–305 мм."
+  },
+  {
+    "chunk_id": "07_nvidia_rtx40_gpus-p4",
+    "doc_id": "07_nvidia_rtx40_gpus",
+    "doc_title": "Видеокарты NVIDIA GeForce RTX 40-й серии",
+    "page": 4,
+    "section": "NVIDIA GeForce RTX 4060 Ti (48 990 ₽) и RTX 4060 (35 990 ₽)",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/",
+    "text": "Видеокарты среднего и начального игрового сегмента для 1080p (144+ Гц с DLSS 3) и базового 1440p. RTX 4060 имеет TGP 115 Вт и без проблем работает с БП 550–700 Вт, используя один 8-pin разъём питания. RTX 4060 Ti имеет TGP 160–165 Вт и рекомендуемый БП от 550–700 Вт. Компактная длина (220–270 мм) позволяет установку в любой корпус каталога, включая Fractal Design North (до 355 мм)."
+  },
+  {
+    "chunk_id": "07_nvidia_rtx40_gpus-p5",
+    "doc_id": "07_nvidia_rtx40_gpus",
+    "doc_title": "Видеокарты NVIDIA GeForce RTX 40-й серии",
+    "page": 5,
+    "section": "Ограничение длины GPU в корпусе Fractal Design North",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/",
+    "text": "Стандартный корпус Fractal Design North поддерживает видеокарты длиной до 355 мм (без фронтального радиатора СЖО). При выборе массивных флагманов RTX 4090 (до 358 мм в некоторых исполнениях) безопаснее выбирать корпуса с запасом 380–392 мм (Lian Li Lancool 216, DeepCool CH560, Cougar Duoface Pro RGB), чтобы исключить риск несовместимости по длине."
+  },
+  {
+    "chunk_id": "08_amd_rx7000_gpus-p1",
+    "doc_id": "08_amd_rx7000_gpus",
+    "doc_title": "Видеокарты AMD Radeon RX 7000 (RDNA 3)",
+    "page": 1,
+    "section": "AMD Radeon RX 7900 XTX (24 ГБ GDDR6)",
+    "url": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html",
+    "text": "Флагманская видеокарта AMD для 4K-гейминга и задач с высоким требованием к видеопамяти (24 ГБ). Энергопотребление TBP — 355 Вт, производитель рекомендует блок питания мощностью от 800–850 Вт с двумя или тремя 8-pin разъёмами питания PCIe. Типичная длина — 287–345 мм."
+  },
+  {
+    "chunk_id": "08_amd_rx7000_gpus-p2",
+    "doc_id": "08_amd_rx7000_gpus",
+    "doc_title": "Видеокарты AMD Radeon RX 7000 (RDNA 3)",
+    "page": 2,
+    "section": "AMD Radeon RX 7900 XT (20 ГБ GDDR6)",
+    "url": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html",
+    "text": "Предтоповое решение для 1440p с высоким FPS и уверенного 4K-гейминга за 86 000 ₽. TBP составляет 315 Вт, рекомендуемый блок питания — от 750 Вт (750–850 Вт в паре с мощным CPU). Длина большинства версий укладывается в 276–330 мм."
+  },
+  {
+    "chunk_id": "08_amd_rx7000_gpus-p3",
+    "doc_id": "08_amd_rx7000_gpus",
+    "doc_title": "Видеокарты AMD Radeon RX 7000 (RDNA 3)",
+    "page": 3,
+    "section": "AMD Radeon RX 7800 XT (16 ГБ GDDR6)",
+    "url": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html",
+    "text": "Популярная карта для 1440p (144 Гц) с отличным запасом видеопамяти 16 ГБ по цене 65 000 ₽. Потребление TBP — 263 Вт, рекомендуемый БП — от 700 Вт. Использует два стандартных 8-pin PCIe кабеля."
+  },
+  {
+    "chunk_id": "08_amd_rx7000_gpus-p4",
+    "doc_id": "08_amd_rx7000_gpus",
+    "doc_title": "Видеокарты AMD Radeon RX 7000 (RDNA 3)",
+    "page": 4,
+    "section": "AMD Radeon RX 7700 XT (12 ГБ GDDR6)",
+    "url": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html",
+    "text": "Оптимальная видеокарта среднебюджетного класса (53 990 ₽) для 1080p Ultra и уверенного 1440p 100–144 Гц. TBP — 245 Вт, рекомендуемый блок питания — от 700 Вт. Длина 267–302 мм совместима со всеми 5 корпусами каталога."
+  },
+  {
+    "chunk_id": "08_amd_rx7000_gpus-p5",
+    "doc_id": "08_amd_rx7000_gpus",
+    "doc_title": "Видеокарты AMD Radeon RX 7000 (RDNA 3)",
+    "page": 5,
+    "section": "Сравнение питания RX 7000 и RTX 40",
+    "url": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html",
+    "text": "Все карты AMD Radeon RX 7000 из каталога используют классические 8-pin разъёмы питания PCIe (2 или 3 разъёма), тогда как старшие RTX 4070 SUPER — RTX 4090 используют 16-pin разъём 12VHPWR / 12V-2x6. Для RX 7900 XTX и RX 7900 XT в связке с процессорами i7-14700K / i9-14900K / Ryzen 9 9950X необходим качественный БП 850 Вт."
+  },
+  {
+    "chunk_id": "09_psu_atx3_and_wattage-p1",
+    "doc_id": "09_psu_atx3_and_wattage",
+    "doc_title": "Блоки питания (PSU), расчёт мощности и ATX 3.1",
+    "page": 1,
+    "section": "Методика расчёта мощности блока питания",
+    "url": "https://www.corsair.com/eu/en/p/psu/cp-9020296-eu/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-eu",
+    "text": "Пиковая нагрузка системы складывается из максимального турбо-потребления процессора (PL2 / PPT: 140–253 Вт), пикового потребления видеокарты (TGP/TBP: 115–450 Вт) и потребления платы, памяти, накопителей и вентиляторов (~50–70 Вт). К полученной сумме обязательно добавляется запас 25–30% на кратковременные скачки тока (power excursions) и работу БП в зоне оптимального КПД (50–75% нагрузки)."
+  },
+  {
+    "chunk_id": "09_psu_atx3_and_wattage-p2",
+    "doc_id": "09_psu_atx3_and_wattage",
+    "doc_title": "Блоки питания (PSU), расчёт мощности и ATX 3.1",
+    "page": 2,
+    "section": "Модели 850 Вт (ATX 3.0 / 3.1, 80+ Gold) из каталога",
+    "url": "https://www.corsair.com/eu/en/p/psu/cp-9020296-eu/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-eu",
+    "text": "Corsair RM850e 850W (16 990 ₽), be quiet! Pure Power 12 M 850W (16 490 ₽) и DeepCool GamerStorm PN850M 850W (9 599 ₽) — полностью модульные блоки питания мощностью 850 Вт с сертификатом 80 PLUS Gold, поддержкой стандарта ATX 3.0/3.1 и нативным кабелем 12VHPWR / 12V-2x6 (до 600 Вт на GPU). Подходят для любых сборок каталога, включая RTX 4090, RTX 4080 SUPER и RX 7900 XTX."
+  },
+  {
+    "chunk_id": "09_psu_atx3_and_wattage-p3",
+    "doc_id": "09_psu_atx3_and_wattage",
+    "doc_title": "Блоки питания (PSU), расчёт мощности и ATX 3.1",
+    "page": 3,
+    "section": "MSI MAG A750GL PCIE5 750W (17 950 ₽)",
+    "url": "https://www.corsair.com/eu/en/p/psu/cp-9020296-eu/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-eu",
+    "text": "Полностью модульный БП 750 Вт стандарта ATX 3.0 / PCIe 5.0 с сертификатом 80 PLUS Gold и кабелем 12VHPWR (до 450 Вт). Отлично подходит для систем с RTX 4070 SUPER, RTX 4070 Ti SUPER, RTX 4080 SUPER (в паре с энергоэффективным CPU вроде Ryzen 5 7600X или i5-14400F) и RX 7800 XT / 7700 XT. Не рекомендуется для связки i9-14900K + RTX 4090 из-за малого запаса по мощности."
+  },
+  {
+    "chunk_id": "09_psu_atx3_and_wattage-p4",
+    "doc_id": "09_psu_atx3_and_wattage",
+    "doc_title": "Блоки питания (PSU), расчёт мощности и ATX 3.1",
+    "page": 4,
+    "section": "DeepCool PF700 700W (6 956 ₽)",
+    "url": "https://www.corsair.com/eu/en/p/psu/cp-9020296-eu/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-eu",
+    "text": "Бюджетный немодульный БП мощностью 700 Вт стандарта ATX 2.x (без нативного 12VHPWR, питание видеокарты через стандартные 6+2 pin PCIe). Допустим для сборок с RTX 4060, RTX 4060 Ti, RX 7700 XT, RX 7800 XT и среднебюджетных CPU (i5-14400F, Ryzen 5 7600X, Core Ultra 5 245K). Не рекомендуется для RTX 4090, RTX 4080 SUPER и RX 7900 XTX."
+  },
+  {
+    "chunk_id": "09_psu_atx3_and_wattage-p5",
+    "doc_id": "09_psu_atx3_and_wattage",
+    "doc_title": "Блоки питания (PSU), расчёт мощности и ATX 3.1",
+    "page": 5,
+    "section": "Проверка габаритов БП в корпусах ATX",
+    "url": "https://www.corsair.com/eu/en/p/psu/cp-9020296-eu/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-eu",
+    "text": "Все 5 блоков питания каталога имеют стандартный форм-фактор ATX (длина 140–160 мм) и гарантированно помещаются во все 5 корпусов каталога (минимально допустимая длина БП среди корпусов каталога — 170–255 мм)."
+  },
+  {
+    "chunk_id": "10_pc_cases_clearance_airflow-p1",
+    "doc_id": "10_pc_cases_clearance_airflow",
+    "doc_title": "Корпуса ПК — форм-факторы, габариты и продуваемость",
+    "page": 1,
+    "section": "Fractal Design North (12 900 ₽)",
+    "url": "https://lian-li.com/product/lancool-216/",
+    "text": "Корпус формата Mid-Tower (ATX / mATX / Mini-ITX) с передней панелью из натурального дерева и сеткой для притока воздуха. Максимальная длина видеокарты — 355 мм (при отсутствии переднего радиатора СЖО; с радиатором — 300 мм), максимальная высота кулера CPU — 170 мм, длина БП — до 255 мм (с одним лотком HDD). Из-за ограничения 355 мм следует осторожно подбирать массивные версии RTX 4090."
+  },
+  {
+    "chunk_id": "10_pc_cases_clearance_airflow-p2",
+    "doc_id": "10_pc_cases_clearance_airflow",
+    "doc_title": "Корпуса ПК — форм-факторы, габариты и продуваемость",
+    "page": 2,
+    "section": "NZXT H5 Flow (2024) (11 990 ₽)",
+    "url": "https://lian-li.com/product/lancool-216/",
+    "text": "Компактный Mid-Tower с перфорированной фронтальной и нижней панелью. Поддерживает платы ATX, Micro-ATX и Mini-ITX. Максимальная длина GPU — 410 мм (в ревизии 2024, без переднего радиатора; с радиатором ~365 мм), высота кулера — до 170 мм, длина БП — до 200 мм. Вмещает практически любую видеокарту каталога."
+  },
+  {
+    "chunk_id": "10_pc_cases_clearance_airflow-p3",
+    "doc_id": "10_pc_cases_clearance_airflow",
+    "doc_title": "Корпуса ПК — форм-факторы, габариты и продуваемость",
+    "page": 3,
+    "section": "Lian Li Lancool 216 (9 990 ₽)",
+    "url": "https://lian-li.com/product/lancool-216/",
+    "text": "Один из лучших корпусов по соотношению цены и воздушного потока. Поддерживает E-ATX (до 280 мм), ATX, Micro-ATX и Mini-ITX. Максимальная длина видеокарты — 392 мм, высота кулера CPU — до 180.5 мм, длина БП — до 220 мм. Штатно оснащён двумя 160-мм фронтальными вентиляторами и одним 140-мм тыловым."
+  },
+  {
+    "chunk_id": "10_pc_cases_clearance_airflow-p4",
+    "doc_id": "10_pc_cases_clearance_airflow",
+    "doc_title": "Корпуса ПК — форм-факторы, габариты и продуваемость",
+    "page": 4,
+    "section": "DeepCool CH560 (10 330 ₽) и Cougar Duoface Pro RGB (8 399 ₽)",
+    "url": "https://lian-li.com/product/lancool-216/",
+    "text": "DeepCool CH560 поддерживает платы до E-ATX/ATX/mATX, видеокарты длиной до 380 мм, кулеры до 175 мм и БП до 170 мм; комплектуется тремя 140-мм ARGB-вентиляторами спереди и 120-мм сзади. Cougar Duoface Pro RGB — доступный корпус с поддержкой E-ATX/ATX/mATX, длиной GPU до 390 мм, кулером до 190 мм и БП до 200 мм."
+  },
+  {
+    "chunk_id": "10_pc_cases_clearance_airflow-p5",
+    "doc_id": "10_pc_cases_clearance_airflow",
+    "doc_title": "Корпуса ПК — форм-факторы, габариты и продуваемость",
+    "page": 5,
+    "section": "Чек-лист совместимости корпуса",
+    "url": "https://lian-li.com/product/lancool-216/",
+    "text": "При подборе корпуса необходимо проверить три параметра: 1) поддержка форм-фактора материнской платы (все платы каталога — ATX или Micro-ATX, все 5 корпусов поддерживают оба формата); 2) запас по длине видеокарты минимум 15–20 мм; 3) отсутствие конфликта БП с корзиной накопителей (допустимая длина БП 170–255 мм покрывает все модели БП из каталога)."
+  },
+  {
+    "chunk_id": "11_nvme_ssd_storage_guide-p1",
+    "doc_id": "11_nvme_ssd_storage_guide",
+    "doc_title": "Накопители M.2 NVMe PCIe 4.0 (SSD)",
+    "page": 1,
+    "section": "Форм-фактор M.2 2280 и интерфейс PCIe 4.0 x4",
+    "url": "https://www.samsung.com/us/computing/memory-storage/solid-state-drives/990-pro-series-1tb-mz-v9p1t0b-am/",
+    "text": "Все 5 твердотельных накопителей в каталоге (Samsung 990 PRO 1TB, WD Black SN850X 1TB, Kingston KC3000 1TB, Samsung 980 PRO 1TB, Kingston NV2 1TB) выполнены в стандартном форм-факторе M.2 2280 с интерфейсом NVMe PCIe 4.0 x4. Каждая материнская плата в каталоге имеет минимум 2 слота M.2 с поддержкой PCIe 4.0 x4 (включая прямой слот от процессора)."
+  },
+  {
+    "chunk_id": "11_nvme_ssd_storage_guide-p2",
+    "doc_id": "11_nvme_ssd_storage_guide",
+    "doc_title": "Накопители M.2 NVMe PCIe 4.0 (SSD)",
+    "page": 2,
+    "section": "Флагманские модели с DRAM-буфером (990 PRO, SN850X, KC3000)",
+    "url": "https://www.samsung.com/us/computing/memory-storage/solid-state-drives/990-pro-series-1tb-mz-v9p1t0b-am/",
+    "text": "Samsung 990 PRO 1TB (26 700 ₽), WD Black SN850X 1TB (26 990 ₽) и Kingston KC3000 1TB (26 990 ₽) — высокоскоростные NVMe-накопители (чтение 7000–7450 МБ/с, запись 6000–6900 МБ/с) с выделенным DRAM-кэшем и ресурсом 600–800 TBW. Оптимальны для системного диска, монтажа 4K-видео, работы с крупными базами данных и ML-датасетами."
+  },
+  {
+    "chunk_id": "11_nvme_ssd_storage_guide-p3",
+    "doc_id": "11_nvme_ssd_storage_guide",
+    "doc_title": "Накопители M.2 NVMe PCIe 4.0 (SSD)",
+    "page": 3,
+    "section": "Samsung 980 PRO 1TB (22 990 ₽)",
+    "url": "https://www.samsung.com/us/computing/memory-storage/solid-state-drives/990-pro-series-1tb-mz-v9p1t0b-am/",
+    "text": "Надёжный NVMe PCIe 4.0 x4 накопитель предыдущего поколения с DRAM-буфером, скоростью чтения до 7000 МБ/с и записи до 5000 МБ/с. Сохраняет высокий ресурс записи и стабильную производительность под длительной нагрузкой."
+  },
+  {
+    "chunk_id": "11_nvme_ssd_storage_guide-p4",
+    "doc_id": "11_nvme_ssd_storage_guide",
+    "doc_title": "Накопители M.2 NVMe PCIe 4.0 (SSD)",
+    "page": 4,
+    "section": "Бюджетный Kingston NV2 1TB (7 490 ₽)",
+    "url": "https://www.samsung.com/us/computing/memory-storage/solid-state-drives/990-pro-series-1tb-mz-v9p1t0b-am/",
+    "text": "Доступный безбуферный (DRAM-less, HMB) SSD NVMe PCIe 4.0 x4 (чтение до 3500 МБ/с, запись до 2100 МБ/с, ресурс 320 TBW). Идеален для экономии бюджета в игровых и офисных сборках без заметного влияния на скорость загрузки игр. Не рекомендуется как единственный рабочий диск для тяжёлого 4K-видеомонтажа с интенсивной перезаписью."
+  },
+  {
+    "chunk_id": "11_nvme_ssd_storage_guide-p5",
+    "doc_id": "11_nvme_ssd_storage_guide",
+    "doc_title": "Накопители M.2 NVMe PCIe 4.0 (SSD)",
+    "page": 5,
+    "section": "Теплоотвод и совместимость с радиаторами плат",
+    "url": "https://www.samsung.com/us/computing/memory-storage/solid-state-drives/990-pro-series-1tb-mz-v9p1t0b-am/",
+    "text": "При интенсивной записи высокоскоростные SSD (990 PRO, SN850X, KC3000) нагреваются до 70–80 °C без охлаждения. Все материнские платы из каталога (включая B760, B650 и B550-A PRO) комплектуются штатным радиатором как минимум для верхнего слота M.2."
+  },
+  {
+    "chunk_id": "12_cpu_gpu_balance_bottlenecks-p1",
+    "doc_id": "12_cpu_gpu_balance_bottlenecks",
+    "doc_title": "Баланс CPU и GPU, узкие места и параметры монитора",
+    "page": 1,
+    "section": "Влияние разрешения монитора на нагрузку (1080p vs 1440p vs 4K)",
+    "url": "https://www.nvidia.com/en-us/geforce/technologies/dlss/",
+    "text": "При разрешении 1920x1080 (Full HD) и высокой частоте обновления (144–240 Гц) ключевым ограничителем частоты кадров часто становится процессор (CPU bottleneck) и подсистема памяти. В 2560x1440 (QHD) нагрузка смещается на видеокарту (GPU), а в 3840x2160 (4K) практически всё упирается в видеокарту и объём видеопамяти (VRAM)."
+  },
+  {
+    "chunk_id": "12_cpu_gpu_balance_bottlenecks-p2",
+    "doc_id": "12_cpu_gpu_balance_bottlenecks",
+    "doc_title": "Баланс CPU и GPU, узкие места и параметры монитора",
+    "page": 2,
+    "section": "Риск узких мест (Bottleneck) при несбалансированной паре",
+    "url": "https://www.nvidia.com/en-us/geforce/technologies/dlss/",
+    "text": "Установка флагманской видеокарты уровня RTX 4090 или RTX 4080 SUPER к бюджетному процессору (например, Intel Core i5-14400F) в разрешении 1080p/1440p приводит к недогрузу GPU на 20–35% в процессорозависимых играх. Для RTX 4080 SUPER / RTX 4090 / RX 7900 XTX оптимальны процессоры уровня Ryzen 7 9800X3D, Core i7-14700K, Core i9-14900K или Core Ultra 9 285K."
+  },
+  {
+    "chunk_id": "12_cpu_gpu_balance_bottlenecks-p3",
+    "doc_id": "12_cpu_gpu_balance_bottlenecks",
+    "doc_title": "Баланс CPU и GPU, узкие места и параметры монитора",
+    "page": 3,
+    "section": "Оптимальные пары под 1080p (144–240 Гц)",
+    "url": "https://www.nvidia.com/en-us/geforce/technologies/dlss/",
+    "text": "Для Full HD 144 Гц сбалансированы связки: Intel Core i5-14400F + RTX 4060 / RTX 4060 Ti, либо AMD Ryzen 5 7600X + RX 7700 XT / RTX 4060 Ti. Для киберспорта 240+ Гц оправдан переход на Intel Core i5-14600K или AMD Ryzen 7 9800X3D с видеокартой уровня RTX 4070 SUPER."
+  },
+  {
+    "chunk_id": "12_cpu_gpu_balance_bottlenecks-p4",
+    "doc_id": "12_cpu_gpu_balance_bottlenecks",
+    "doc_title": "Баланс CPU и GPU, узкие места и параметры монитора",
+    "page": 4,
+    "section": "Оптимальные пары под 1440p (144–165 Гц)",
+    "url": "https://www.nvidia.com/en-us/geforce/technologies/dlss/",
+    "text": "Золотым стандартом для QHD 144–165 Гц являются связки: AMD Ryzen 5 7600X / Intel Core Ultra 5 245K / Core i5-14600K в паре с NVIDIA RTX 4070 SUPER (12 ГБ), RTX 4070 Ti SUPER (16 ГБ) или AMD Radeon RX 7800 XT (16 ГБ) / RX 7900 XT (20 ГБ). Для тяжёлых игр с трассировкой лучей в 1440p предпочтительны карты с 16 ГБ VRAM."
+  },
+  {
+    "chunk_id": "12_cpu_gpu_balance_bottlenecks-p5",
+    "doc_id": "12_cpu_gpu_balance_bottlenecks",
+    "doc_title": "Баланс CPU и GPU, узкие места и параметры монитора",
+    "page": 5,
+    "section": "Оптимальные пары под 4K (60–144 Гц)",
+    "url": "https://www.nvidia.com/en-us/geforce/technologies/dlss/",
+    "text": "Для комфортного 4K-гейминга требуются видеокарты уровня RTX 4080 SUPER (16 ГБ), RX 7900 XTX (24 ГБ) или RTX 4090 (24 ГБ). В 4K процессорная нагрузка снижается относительно GPU, поэтому даже Ryzen 5 7600X или i5-14600K справляются с 60–100 Гц, однако для 4K 144 Гц рекомендуется Ryzen 7 9800X3D или i7-14700K."
+  },
+  {
+    "chunk_id": "13_gaming_and_workstation_profiles-p1",
+    "doc_id": "13_gaming_and_workstation_profiles",
+    "doc_title": "Профили сборок под сценарии использования",
+    "page": 1,
+    "section": "Киберспорт и соревновательные шутеры (CS2, Valorant, Apex)",
+    "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html",
+    "text": "Приоритет: максимальный 1% low FPS, быстрый кэш L3 процессора и быстрая память DDR5. Оптимальный выбор CPU — AMD Ryzen 5 7600X или флагман AMD Ryzen 7 9800X3D. Достаточно видеокарты уровня RTX 4060 / RTX 4070 SUPER и быстрого SSD Kingston NV2 или KC3000."
+  },
+  {
+    "chunk_id": "13_gaming_and_workstation_profiles-p2",
+    "doc_id": "13_gaming_and_workstation_profiles",
+    "doc_title": "Профили сборок под сценарии использования",
+    "page": 2,
+    "section": "AAA-игры на максимальных настройках и трассировка лучей",
+    "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html",
+    "text": "Приоритет: производительность видеокарты и технологии масштабирования (DLSS 3 Frame Generation или FSR 3), 12–16 ГБ видеопамяти для 1440p/4K. Оптимальный выбор — RTX 4070 SUPER, RTX 4070 Ti SUPER, RTX 4080 SUPER или Radeon RX 7800 XT / 7900 XT с хорошо продуваемым корпусом (Lian Li Lancool 216, NZXT H5 Flow 2024)."
+  },
+  {
+    "chunk_id": "13_gaming_and_workstation_profiles-p3",
+    "doc_id": "13_gaming_and_workstation_profiles",
+    "doc_title": "Профили сборок под сценарии использования",
+    "page": 3,
+    "section": "Монтаж видео, 3D-рендеринг и разработка",
+    "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html",
+    "text": "Приоритет: многоядерность CPU (14–24 ядра), аппаратное кодирование (Intel Quick Sync / NVENC), 32+ ГБ быстрой памяти и скоростной NVMe SSD с DRAM-буфером (Samsung 990 PRO или WD Black SN850X). Лучшие процессоры: Intel Core i7-14700K, Core i9-14900K, Core Ultra 9 285K, AMD Ryzen 9 9950X."
+  },
+  {
+    "chunk_id": "13_gaming_and_workstation_profiles-p4",
+    "doc_id": "13_gaming_and_workstation_profiles",
+    "doc_title": "Профили сборок под сценарии использования",
+    "page": 4,
+    "section": "Локальный ИИ, обучение и инференс ML/LLM",
+    "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html",
+    "text": "Критический параметр — объём видеопамяти VRAM и поддержка CUDA/cuDNN. Безусловный лидер — NVIDIA GeForce RTX 4090 (24 ГБ VRAM), далее RTX 4080 SUPER (16 ГБ) и RTX 4070 Ti SUPER (16 ГБ). Важен блок питания 850 Вт стандарта ATX 3.1 (Corsair RM850e, be quiet! Pure Power 12 M 850W, DeepCool PN850M) и просторный корпус."
+  },
+  {
+    "chunk_id": "13_gaming_and_workstation_profiles-p5",
+    "doc_id": "13_gaming_and_workstation_profiles",
+    "doc_title": "Профили сборок под сценарии использования",
+    "page": 5,
+    "section": "Тихий офис, учёба и программирование",
+    "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html",
+    "text": "Приоритет: низкое тепловыделение, тишина, встроенная графика (или недорогая дискретная карта при необходимости) и минимальная стоимость платформы. Отлично подходят Intel Core Ultra 5 245K (со встроенной графикой) или Intel Core i5-14400F + RTX 4060 с тихим корпусом Fractal Design North и SSD Kingston NV2 1TB."
+  },
+  {
+    "chunk_id": "14_compatibility_checklist_rules-p1",
+    "doc_id": "14_compatibility_checklist_rules",
+    "doc_title": "Регламент проверки совместимости комплектующих ПК",
+    "page": 1,
+    "section": "Правило 1 — Совпадение сокета CPU и материнской платы",
+    "url": "https://www.intel.com/content/www/us/en/support/articles/000005579/processors.html",
+    "text": "Обязательное жёсткое условие: нормализованный сокет процессора должен точно совпадать с сокетом материнской платы (LGA1700 = LGA1700, LGA1851 = LGA1851, AM5 = AM5, AM4 = AM4). Любое несовпадение является критической ошибкой (status=error) и делает сборку невозможной."
+  },
+  {
+    "chunk_id": "14_compatibility_checklist_rules-p2",
+    "doc_id": "14_compatibility_checklist_rules",
+    "doc_title": "Регламент проверки совместимости комплектующих ПК",
+    "page": 2,
+    "section": "Правило 2 — Соответствие типа оперативной памяти (DDR4 vs DDR5)",
+    "url": "https://www.intel.com/content/www/us/en/support/articles/000005579/processors.html",
+    "text": "Поколение модулей RAM должно совпадать со стандартом слотов DIMM выбранной материнской платы и контроллера CPU. Платы AM4 (MSI B550-A PRO) принимают только DDR4; платы AM5, LGA1851 и все платы LGA1700 из текущего каталога принимают только DDR5. Смешивание или выбор неверного типа памяти — критическая ошибка."
+  },
+  {
+    "chunk_id": "14_compatibility_checklist_rules-p3",
+    "doc_id": "14_compatibility_checklist_rules",
+    "doc_title": "Регламент проверки совместимости комплектующих ПК",
+    "page": 3,
+    "section": "Правило 3 — Достаточность мощности блока питания и разъёмов GPU",
+    "url": "https://www.intel.com/content/www/us/en/support/articles/000005579/processors.html",
+    "text": "Номинальная мощность БП должна превышать сумму пикового потребления CPU (PL2/PPT), видеокарты (TGP/TBP) и базовой нагрузки системы (~60 Вт) минимум на 20–25%, а также удовлетворять минимальному рекомендованному БП производителя видеокарты. Для карт ≥320 Вт (RTX 4080 SUPER, RTX 4090, RX 7900 XTX) требуется БП 750–850 Вт (для связки i9/Ryzen 9 + RTX 4090 строго ≥850 Вт)."
+  },
+  {
+    "chunk_id": "14_compatibility_checklist_rules-p4",
+    "doc_id": "14_compatibility_checklist_rules",
+    "doc_title": "Регламент проверки совместимости комплектующих ПК",
+    "page": 4,
+    "section": "Правило 4 — Габариты корпуса и форм-фактор платы",
+    "url": "https://www.intel.com/content/www/us/en/support/articles/000005579/processors.html",
+    "text": "Форм-фактор материнской платы (ATX или Micro-ATX) должен поддерживаться корпусом. Длина видеокарты (особенно длинных версий RTX 4090 до 358 мм и RTX 4080 SUPER до 342 мм) не должна превышать лимит корпуса (Fractal Design North — 355 мм, NZXT H5 Flow — 365–410 мм, DeepCool CH560 — 380 мм, Cougar Duoface Pro RGB — 390 мм, Lian Li Lancool 216 — 392 мм)."
+  },
+  {
+    "chunk_id": "14_compatibility_checklist_rules-p5",
+    "doc_id": "14_compatibility_checklist_rules",
+    "doc_title": "Регламент проверки совместимости комплектующих ПК",
+    "page": 5,
+    "section": "Правило 5 — Баланс и интерфейсы накопления данных",
+    "url": "https://www.intel.com/content/www/us/en/support/articles/000005579/processors.html",
+    "text": "Проверяется наличие слота M.2 PCIe 4.0 x4 на плате (есть на всех платах каталога) и отсутствие явного дисбаланса (bottleneck) между классом CPU и GPU для целевого разрешения монитора (предупреждение status=warning, если бюджетный CPU сочетается с флагманским GPU для 1080p/1440p)."
+  },
+  {
+    "chunk_id": "15_budget_allocation_methodology-p1",
+    "doc_id": "15_budget_allocation_methodology",
+    "doc_title": "Методика расчёта бюджета и стратегия апгрейда",
+    "page": 1,
+    "section": "Минимальный порог полной сборки из каталога",
+    "url": "https://www.dns-shop.ru/guide/",
+    "text": "Полноценная сборка ПК из 7 категорий (CPU, материнская плата, 32 ГБ RAM, GPU, БП, корпус, SSD 1 ТБ) на основе самых доступных совместимых позиций каталога в рублях (Intel Core i5-14400F 17 473 ₽ + ASUS TUF GAMING B760-PLUS WIFI 19 199 ₽ + ADATA XPG Lancer Blade DDR5 12 990 ₽ + RTX 4060 35 990 ₽ + DeepCool PF700 6 956 ₽ + Cougar Duoface Pro RGB 8 399 ₽ + Kingston NV2 1TB 7 490 ₽) составляет 108 497 ₽. Минимальная база «CPU + материнская плата» стоит 36 672 ₽."
+  },
+  {
+    "chunk_id": "15_budget_allocation_methodology-p2",
+    "doc_id": "15_budget_allocation_methodology",
+    "doc_title": "Методика расчёта бюджета и стратегия апгрейда",
+    "page": 2,
+    "section": "Распределение бюджета для игрового ПК",
+    "url": "https://www.dns-shop.ru/guide/",
+    "text": "В сбалансированной игровой сборке на видеокарту (GPU) отводится 35–45% бюджета, на связку CPU + материнская плата — 25–32%, на RAM + SSD — 12–18%, на корпус и качественный БП — 12–16%. Экономия на блоке питания за счёт безопасности недопустима при выборе видеокарт уровня 4070 Ti SUPER и выше."
+  },
+  {
+    "chunk_id": "15_budget_allocation_methodology-p3",
+    "doc_id": "15_budget_allocation_methodology",
+    "doc_title": "Методика расчёта бюджета и стратегия апгрейда",
+    "page": 3,
+    "section": "Распределение бюджета для рабочей станции (монтаж, 3D, компиляция)",
+    "url": "https://www.dns-shop.ru/guide/",
+    "text": "Для рабочих задач без упора в 3D-рендеринг на GPU доля процессора и оперативной памяти увеличивается до 35–45%, а также закладывается быстрый SSD с DRAM-буфером (Samsung 990 PRO / WD Black SN850X). Для локального ML акцент остаётся на видеокарте с 16–24 ГБ VRAM."
+  },
+  {
+    "chunk_id": "15_budget_allocation_methodology-p4",
+    "doc_id": "15_budget_allocation_methodology",
+    "doc_title": "Методика расчёта бюджета и стратегия апгрейда",
+    "page": 4,
+    "section": "Учёт уже имеющихся комплектующих («Уже есть»)",
+    "url": "https://www.dns-shop.ru/guide/",
+    "text": "Если пользователь уже владеет частью комплектующих, их стоимость не включается в сумму докупки (`purchase_price`), а весь заданный бюджет распределяется исключительно на недостающие категории. При этом уже купленная деталь жёстко фиксирует ограничения совместимости (сокет CPU/платы, поколение DDR4/DDR5, габариты корпуса или мощность БП)."
+  },
+  {
+    "chunk_id": "15_budget_allocation_methodology-p5",
+    "doc_id": "15_budget_allocation_methodology",
+    "doc_title": "Методика расчёта бюджета и стратегия апгрейда",
+    "page": 5,
+    "section": "Обработка дефицита бюджета и валюты",
+    "url": "https://www.dns-shop.ru/guide/",
+    "text": "При недостатке бюджета для минимальной совместимой конфигурации система обязана не скрывать ошибку и не подбирать несовместимые детали, а сообщить точную стоимость минимально возможной совместимой сборки и величину нехватки средств в рублях."
+  }
+]

@@ -231,3 +231,6 @@ frontend/dist/
 .idea/
 .vscode/
 .DS_Store
+
+# Agent runtime state (memory, chats, pending approvals, .md exchange files)
+data/runtime/

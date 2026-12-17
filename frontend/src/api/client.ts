@@ -1,4 +1,13 @@
-import type { BuildRequest, BuildResponse, DemoScenario, Part } from './types'
+import type {
+  BuildRequest,
+  BuildResponse,
+  ChatThread,
+  ChatTurnResponse,
+  DemoScenario,
+  MemoryItem,
+  Part,
+  PendingAction,
+} from './types'
 
 const PASSWORD_STORAGE_KEY = 'pc_builder_api_password'
 
@@ -54,4 +63,31 @@ export const api = {
   createBuild: (payload: BuildRequest) =>
     request<BuildResponse>('/builds', { method: 'POST', body: JSON.stringify(payload) }),
   demo: (scenario: DemoScenario) => request<BuildResponse>(`/demo/${scenario}`),
+
+  listChats: () => request<ChatThread[]>('/chats'),
+  createChat: (title = 'Новый подбор ПК') =>
+    request<ChatThread>('/chats', { method: 'POST', body: JSON.stringify({ title }) }),
+  getChat: (chatId: string) => request<ChatThread>(`/chats/${chatId}`),
+  sendMessage: (chatId: string, content: string) =>
+    request<ChatTurnResponse>(`/chats/${chatId}/messages`, {
+      method: 'POST',
+      body: JSON.stringify({ content }),
+    }),
+
+  listMemory: () => request<MemoryItem[]>('/memory'),
+  upsertMemory: (id: string, payload: { key: string; label: string; value: string }) =>
+    request<MemoryItem>(`/memory/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+  deleteMemory: (id: string) =>
+    request<{ deleted: boolean }>(`/memory/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+
+  confirmAction: (actionId: string) =>
+    request<PendingAction>(`/actions/${encodeURIComponent(actionId)}/confirm`, { method: 'POST' }),
+  rejectAction: (actionId: string) =>
+    request<PendingAction>(`/actions/${encodeURIComponent(actionId)}/reject`, { method: 'POST' }),
+
+  readExchange: (filename: string) =>
+    request<{ filename: string; content: string }>(`/exchange/${encodeURIComponent(filename)}`),
 }

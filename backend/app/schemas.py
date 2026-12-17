@@ -39,6 +39,7 @@ class BuildRequest(BaseModel):
     currency: Currency = Currency.RUB
     owned_part_ids: list[str] = Field(default_factory=list, max_length=20)
     comment: str = Field(default="", max_length=2000)
+    full_build: bool = False
 
 
 class CheckStatus(str, Enum):

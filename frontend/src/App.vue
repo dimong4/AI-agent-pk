@@ -5,15 +5,20 @@ import { ApiError, api, getApiPassword, setApiPassword } from '@/api/client'
 import type { Part } from '@/api/types'
 import BudgetSlider from '@/components/BudgetSlider.vue'
 import BuildResult from '@/components/BuildResult.vue'
+import ChatWorkspace from '@/components/ChatWorkspace.vue'
 import OwnedPartsList from '@/components/OwnedPartsList.vue'
 import { useBuild } from '@/composables/useBuild'
 
+const activeTab = ref<'chat' | 'quick'>('chat')
 const budget = ref(120_000)
+const fullBuild = ref(true)
 const ownedPartIds = ref<string[]>([])
 const catalog = ref<Part[]>([])
 const catalogError = ref<string | null>(null)
 const apiPassword = ref(getApiPassword())
 const needsAuth = ref(false)
+const authorized = ref(false)
+const chatRef = ref<InstanceType<typeof ChatWorkspace> | null>(null)
 
 const { result, isLoading, error, errorStatus, build, runDemo } = useBuild()
 
@@ -22,10 +27,13 @@ async function loadCatalog() {
   try {
     catalog.value = await api.listParts()
     needsAuth.value = false
+    authorized.value = true
+    await chatRef.value?.loadInitial()
   } catch (err) {
     if (err instanceof ApiError && err.status === 401) {
       needsAuth.value = true
-      catalogError.value = 'Введите пароль API, чтобы загрузить каталог.'
+      authorized.value = false
+      catalogError.value = 'Введите пароль API, чтобы загрузить каталог и чат.'
     } else {
       catalogError.value =
         err instanceof Error ? err.message : 'Не удалось загрузить каталог — бэкенд запущен?'
@@ -38,6 +46,7 @@ onMounted(loadCatalog)
 watch(errorStatus, (status) => {
   if (status === 401) {
     needsAuth.value = true
+    authorized.value = false
   }
 })
 
@@ -47,7 +56,12 @@ async function authorize() {
 }
 
 function submit() {
-  build({ budget: budget.value, currency: 'RUB', owned_part_ids: ownedPartIds.value })
+  build({
+    budget: budget.value,
+    currency: 'RUB',
+    owned_part_ids: ownedPartIds.value,
+    full_build: fullBuild.value,
+  })
 }
 </script>
 
@@ -55,28 +69,60 @@ function submit() {
   <div class="page">
     <header class="page__header">
       <h1 class="page__title">Соберём <span class="accent">ПК</span> без конфликтов</h1>
-      <p class="page__subtitle">Укажите бюджет и что уже куплено — агенты подберут остальное.</p>
+      <p class="page__subtitle">
+        Мультиагентный подбор, MCP-каталог и расчёт бюджета, RAG-спецификации и память.
+      </p>
+      <div class="tabs">
+        <button
+          type="button"
+          class="tab-btn"
+          :class="{ 'tab-btn--active': activeTab === 'chat' }"
+          @click="activeTab = 'chat'"
+        >
+          Чат с агентами
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          :class="{ 'tab-btn--active': activeTab === 'quick' }"
+          @click="activeTab = 'quick'"
+        >
+          Быстрый подбор
+        </button>
+      </div>
     </header>
 
-    <main class="layout">
-      <form class="card card--form" @submit.prevent="submit">
-        <div v-if="needsAuth" class="auth">
-          <label for="api-password" class="auth__label">Пароль API</label>
-          <div class="auth__row">
-            <input
-              id="api-password"
-              v-model="apiPassword"
-              class="auth__input"
-              type="password"
-              placeholder="Введите пароль из backend/.env"
-              autocomplete="current-password"
-              @keydown.enter.prevent="authorize"
-            />
-            <button type="button" class="auth__btn" @click="authorize">Войти</button>
-          </div>
-        </div>
+    <div v-if="needsAuth" class="card auth-card">
+      <label for="api-password" class="auth__label">Пароль API</label>
+      <div class="auth__row">
+        <input
+          id="api-password"
+          v-model="apiPassword"
+          class="auth__input"
+          type="password"
+          placeholder="Введите пароль из backend/.env"
+          autocomplete="current-password"
+          @keydown.enter.prevent="authorize"
+        />
+        <button type="button" class="auth__btn" @click="authorize">Войти</button>
+      </div>
+      <p v-if="catalogError" class="error">{{ catalogError }}</p>
+    </div>
 
+    <ChatWorkspace
+      v-show="activeTab === 'chat' && !needsAuth"
+      ref="chatRef"
+      :authorized="authorized"
+      @auth-required="needsAuth = true"
+    />
+
+    <main v-show="activeTab === 'quick' && !needsAuth" class="layout">
+      <form class="card card--form" @submit.prevent="submit">
         <BudgetSlider v-model="budget" />
+        <label class="full-toggle">
+          <input v-model="fullBuild" type="checkbox" />
+          <span>Полная сборка (CPU, плата, RAM, GPU, БП, корпус, SSD)</span>
+        </label>
         <OwnedPartsList v-model="ownedPartIds" :catalog="catalog" />
         <p v-if="catalogError" class="error">{{ catalogError }}</p>
 
@@ -107,21 +153,21 @@ function submit() {
 
 <style scoped>
 .page {
-  max-width: 1200px;
+  max-width: 1260px;
   margin: 0 auto;
-  padding: 48px 24px;
+  padding: 36px 24px;
 }
 
 .page__header {
-  margin-bottom: 36px;
+  margin-bottom: 28px;
   text-align: center;
 }
 
 .page__title {
-  margin: 0 0 12px;
-  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin: 0 0 10px;
+  font-size: clamp(2rem, 4vw, 2.8rem);
   font-weight: 800;
-  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 .accent {
@@ -129,21 +175,47 @@ function submit() {
 }
 
 .page__subtitle {
-  margin: 0;
+  margin: 0 0 18px;
   color: var(--color-text-muted);
+  font-size: 1.05rem;
+}
+
+.tabs {
+  display: inline-flex;
+  gap: 8px;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+}
+
+.tab-btn {
+  padding: 10px 20px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab-btn--active {
+  background: var(--color-accent);
+  color: #11181a;
+}
+
+.auth-card {
+  max-width: 480px;
+  margin: 0 auto 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(320px, 420px) 1fr;
-  gap: 24px;
+  grid-template-columns: 420px 1fr;
+  gap: 28px;
   align-items: start;
-}
-
-@media (width < 860px) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
 }
 
 .card {
@@ -156,83 +228,30 @@ function submit() {
 .card--form {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 26px;
 }
 
-.card--result {
-  min-height: 320px;
-}
-
-.primary {
-  padding: 18px;
-  border: none;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, var(--color-accent), #18a7b5);
-  color: var(--color-text);
-  font-size: 1.1rem;
-  font-weight: 800;
-  cursor: pointer;
-  transition:
-    transform 0.15s ease,
-    opacity 0.15s ease;
-}
-
-.primary:hover:not(:disabled) {
-  transform: translateY(-2px);
-}
-
-.primary:disabled {
-  opacity: 0.6;
-  cursor: progress;
-}
-
-.demo {
+.full-toggle {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-}
-
-.demo__label {
-  width: 100%;
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
-}
-
-.ghost {
-  padding: 8px 16px;
+  gap: 10px;
+  padding: 10px 14px;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--color-text-muted);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  font-size: 0.9rem;
   cursor: pointer;
 }
 
-.ghost:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent-light);
-}
-
-.placeholder {
-  margin: 0;
-  padding: 120px 0;
-  text-align: center;
-  color: var(--color-text-muted);
-}
-
-.error {
-  margin: 0;
-  color: var(--color-error);
-}
-
-.auth {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.full-toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent);
 }
 
 .auth__label {
   font-size: 0.9rem;
+  font-weight: 600;
   color: var(--color-text-muted);
 }
 
@@ -246,17 +265,87 @@ function submit() {
   min-width: 0;
   padding: 10px 14px;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-md);
   background: var(--color-surface-raised);
+  color: var(--color-text);
 }
 
 .auth__btn {
   padding: 10px 18px;
-  border: none;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-raised);
-  color: var(--color-accent-light);
-  font-weight: 600;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: #11181a;
+  font-weight: 700;
   cursor: pointer;
+}
+
+.primary {
+  padding: 16px 24px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: #11181a;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--color-accent-light);
+  transform: translateY(-1px);
+}
+
+.primary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border);
+}
+
+.demo__label {
+  width: 100%;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.ghost {
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.ghost:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.placeholder {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.error {
+  margin: 0;
+  color: var(--color-error);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

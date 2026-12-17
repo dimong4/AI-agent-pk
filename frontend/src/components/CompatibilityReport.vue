@@ -18,8 +18,8 @@ const STATUS_ICONS: Record<CheckStatus, string> = { ok: '✓', warning: '!', err
         class="report__issue"
         :class="`is-${issue.status}`"
       >
-        <span class="report__icon">{{ STATUS_ICONS[issue.status] }}</span>
-        <span>
+        <span class="report__icon mono" aria-hidden="true">{{ STATUS_ICONS[issue.status] }}</span>
+        <span class="report__text">
           {{ issue.message }}
           <a v-if="issue.source_url" :href="issue.source_url" target="_blank" rel="noopener">
             спецификация
@@ -31,22 +31,27 @@ const STATUS_ICONS: Record<CheckStatus, string> = { ok: '✓', warning: '!', err
 </template>
 
 <style scoped>
+.report {
+  min-width: 0;
+}
+
 .report__verdict {
   display: inline-block;
-  margin: 0 0 12px;
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  font-weight: 600;
-  font-size: 0.9rem;
+  margin: 0 0 10px;
+  padding: 4px 10px;
+  border: 1px solid currentcolor;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.82rem;
 }
 
 .report__verdict.is-ok {
-  background: rgb(61 220 151 / 15%);
+  background: rgb(52 211 153 / 10%);
   color: var(--color-ok);
 }
 
 .report__verdict.is-error {
-  background: rgb(255 107 107 / 15%);
+  background: rgb(248 113 113 / 10%);
   color: var(--color-error);
 }
 
@@ -61,34 +66,45 @@ const STATUS_ICONS: Record<CheckStatus, string> = { ok: '✓', warning: '!', err
 
 .report__issue {
   display: flex;
+  align-items: flex-start;
   gap: 10px;
-  font-size: 0.9rem;
-  line-height: 1.4;
+  min-width: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.report__text {
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .report__icon {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  font-size: 0.75rem;
-  font-weight: 800;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  font-weight: 700;
 }
 
 .is-ok .report__icon {
-  background: var(--color-ok);
-  color: var(--color-bg);
+  background: rgb(52 211 153 / 18%);
+  color: var(--color-ok);
+  border: 1px solid rgb(52 211 153 / 45%);
 }
 
 .is-warning .report__icon {
-  background: var(--color-warning);
-  color: var(--color-bg);
+  background: rgb(245 158 11 / 18%);
+  color: var(--color-warning);
+  border: 1px solid rgb(245 158 11 / 45%);
 }
 
 .is-error .report__icon {
-  background: var(--color-error);
-  color: var(--color-bg);
+  background: rgb(248 113 113 / 18%);
+  color: var(--color-error);
+  border: 1px solid rgb(248 113 113 / 45%);
 }
 </style>

@@ -684,7 +684,7 @@ class MultiAgentChatOrchestrator:
             parts_note.append(intent.currency_note)
         if builds and not builds[0].report.is_compatible:
             parts_note.append(
-                "Обнаружена несовместимость в выбранных деталях — подробный разбор приведён в отчёте ниже."
+                "Обнаружена несовместимость в выбранных деталях. Подробности приведены в отчёте ниже."
             )
         else:
             ctx = []
@@ -696,16 +696,14 @@ class MultiAgentChatOrchestrator:
                 ctx.append(f"корпус: {intent.case_pref}")
             ctx_str = f" ({', '.join(ctx)})" if ctx else ""
             parts_note.append(
-                f"Агент-подборщик и агент-проверяющий подобрали и проверили {len(builds)} "
-                f"вариант(а) в рамках бюджета {_fmt_rub(budget_rub)}{ctx_str}."
+                f"Подобрано и проверено вариантов: {len(builds)} в пределах бюджета {_fmt_rub(budget_rub)}{ctx_str}."
             )
         if sources:
             refs = ", ".join(f"{s.doc_title} (стр. {s.page})" for s in sources[:2])
-            parts_note.append(f"Спорные моменты и лимиты сверены со спецификациями: {refs}.")
+            parts_note.append(f"Технические ограничения сверены со спецификациями: {refs}.")
         if pending_actions:
             parts_note.append(
-                "Я подготовил предложения по сохранению ваших параметров в долговременную память — "
-                "подтвердите или отклоните их кнопками ниже."
+                "Ниже можно подтвердить или отклонить сохранение параметров в долговременную память."
             )
         return "\n\n".join(parts_note)
 

@@ -33,7 +33,7 @@ function remove(id: string) {
       <select v-model="selectedId" class="owned__select" aria-label="Выберите деталь">
         <option value="" disabled>Выберите деталь…</option>
         <option v-for="part in availableParts" :key="part.id" :value="part.id">
-          {{ CATEGORY_LABELS[part.category] }} · {{ part.name }}
+          {{ CATEGORY_LABELS[part.category] }}: {{ part.name }}
         </option>
       </select>
       <button class="owned__add" type="button" :disabled="!selectedId" @click="add">
@@ -41,10 +41,10 @@ function remove(id: string) {
       </button>
     </div>
 
-    <TransitionGroup v-if="ownedParts.length" tag="ul" name="chip" class="owned__list">
+    <ul v-if="ownedParts.length" class="owned__list">
       <li v-for="part in ownedParts" :key="part.id" class="owned__chip">
-        <span class="owned__category">{{ CATEGORY_LABELS[part.category] }}</span>
-        {{ part.name }}
+        <span class="owned__category mono">{{ CATEGORY_LABELS[part.category] }}</span>
+        <span class="owned__name">{{ part.name }}</span>
         <button
           class="owned__remove"
           type="button"
@@ -54,41 +54,58 @@ function remove(id: string) {
           ×
         </button>
       </li>
-    </TransitionGroup>
-    <p v-else class="owned__empty">Ничего нет — подберём всё с нуля.</p>
+    </ul>
+    <p v-else class="owned__empty">Комплектующие не выбраны.</p>
   </section>
 </template>
 
 <style scoped>
+.owned {
+  min-width: 0;
+}
+
 .owned__title {
-  margin: 0 0 14px;
-  font-size: 1rem;
+  margin: 0 0 10px;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--color-text-muted);
 }
 
 .owned__picker {
   display: flex;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .owned__select {
-  flex: 1;
+  flex: 1 1 200px;
   min-width: 0;
-  padding: 12px 16px;
+  padding: 8px 12px;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: var(--color-surface-raised);
+  transition: border-color var(--transition-fast);
+}
+
+.owned__select:hover {
+  border-color: var(--color-border-strong);
 }
 
 .owned__add {
-  padding: 12px 20px;
-  border: none;
-  border-radius: var(--radius-pill);
+  padding: 8px 16px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
   background: var(--color-surface-raised);
-  color: var(--color-accent-light);
+  color: var(--color-accent-muted);
   font-weight: 600;
   cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.owned__add:hover:not(:disabled) {
+  border-color: var(--color-accent);
 }
 
 .owned__add:disabled {
@@ -99,8 +116,8 @@ function remove(id: string) {
 .owned__list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin: 16px 0 0;
+  gap: 6px;
+  margin: 12px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -109,26 +126,38 @@ function remove(id: string) {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 10px 10px 16px;
-  border-radius: var(--radius-md);
+  min-width: 0;
+  padding: 6px 8px 6px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
   background: var(--color-surface-raised);
 }
 
 .owned__category {
-  font-size: 0.75rem;
+  flex-shrink: 0;
+  font-size: 0.74rem;
   color: var(--color-text-muted);
 }
 
+.owned__name {
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-size: 0.9rem;
+}
+
 .owned__remove {
+  flex-shrink: 0;
   margin-left: auto;
-  width: 28px;
-  height: 28px;
-  border: none;
-  border-radius: 50%;
+  min-width: 36px;
+  min-height: 36px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--color-text-muted);
-  font-size: 1.2rem;
+  font-size: 1.15rem;
+  line-height: 1;
   cursor: pointer;
+  transition: color var(--transition-fast);
 }
 
 .owned__remove:hover {
@@ -136,19 +165,14 @@ function remove(id: string) {
 }
 
 .owned__empty {
-  margin: 16px 0 0;
+  margin: 10px 0 0;
   color: var(--color-text-muted);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
 }
 
-.chip-enter-active,
-.chip-leave-active {
-  transition: all 0.2s ease;
-}
-
-.chip-enter-from,
-.chip-leave-to {
-  opacity: 0;
-  transform: translateX(-12px);
+@media (max-width: 479px) {
+  .owned__add {
+    width: 100%;
+  }
 }
 </style>

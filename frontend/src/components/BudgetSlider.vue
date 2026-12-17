@@ -12,7 +12,7 @@ const STEP = 5_000
   <section class="budget">
     <div class="budget__header">
       <label for="budget-range" class="budget__label">Бюджет</label>
-      <span class="budget__value">{{ formatPrice(budget) }}</span>
+      <span class="budget__value mono">{{ formatPrice(budget) }}</span>
     </div>
     <input
       id="budget-range"
@@ -24,7 +24,7 @@ const STEP = 5_000
       :step="STEP"
       :style="{ '--fill': `${((budget - MIN) / (MAX - MIN)) * 100}%` }"
     />
-    <div class="budget__scale">
+    <div class="budget__scale mono">
       <span>{{ formatPrice(MIN) }}</span>
       <span>{{ formatPrice(MAX) }}</span>
     </div>
@@ -36,55 +36,75 @@ const STEP = 5_000
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 14px;
+  gap: 12px;
+  margin-bottom: 10px;
 }
 
 .budget__label {
+  font-size: 0.9rem;
+  font-weight: 600;
   color: var(--color-text-muted);
 }
 
 .budget__value {
-  font-size: 1.6rem;
-  font-weight: 800;
-  color: var(--color-accent-light);
+  font-size: clamp(1.2rem, 1rem + 0.8vw, 1.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent-muted);
 }
 
 .budget__range {
   width: 100%;
-  height: 8px;
+  height: 28px;
+  margin: 0;
   appearance: none;
-  border-radius: var(--radius-pill);
+  background: transparent;
+  cursor: pointer;
+}
+
+.budget__range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
   background: linear-gradient(
     to right,
     var(--color-accent) var(--fill),
-    var(--color-surface-raised) var(--fill)
+    var(--color-border-strong) var(--fill)
   );
-  cursor: pointer;
 }
 
 .budget__range::-webkit-slider-thumb {
   appearance: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
+  width: 16px;
+  height: 20px;
+  margin-top: -8px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
   background: var(--color-text);
-  box-shadow: 0 0 0 4px var(--color-accent);
+}
+
+.budget__range::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--color-accent) var(--fill),
+    var(--color-border-strong) var(--fill)
+  );
 }
 
 .budget__range::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
-  border: none;
-  border-radius: 50%;
+  width: 16px;
+  height: 20px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
   background: var(--color-text);
-  box-shadow: 0 0 0 4px var(--color-accent);
 }
 
 .budget__scale {
   display: flex;
   justify-content: space-between;
-  margin-top: 8px;
-  font-size: 0.8rem;
+  margin-top: 4px;
+  font-size: 0.78rem;
   color: var(--color-text-muted);
 }
 </style>

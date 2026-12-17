@@ -1,0 +1,59 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      API_PASSWORD: ${API_PASSWORD:?Задайте API_PASSWORD в .env или переменных окружения}
+      ENABLE_DOCS: ${ENABLE_DOCS:-false}
+      CATALOG_CLASS: ${CATALOG_CLASS:-app.agents.catalog:CsvCatalog}
+      PICKER_CLASS: ${PICKER_CLASS:-app.agents.picker:RagPicker}
+      CHECKER_CLASS: ${CHECKER_CLASS:-app.agents.stubs:SocketChecker}
+      PICKER_USE_YANDEX: ${PICKER_USE_YANDEX:-false}
+      YANDEX_API_KEY: ${YANDEX_API_KEY:-}
+      YANDEX_FOLDER_ID: ${YANDEX_FOLDER_ID:-}
+      AGENT_TIMEOUT_S: ${AGENT_TIMEOUT_S:-60}
+      MAX_AGENT_STEPS: ${MAX_AGENT_STEPS:-12}
+      MAX_AGENT_TOKENS: ${MAX_AGENT_TOKENS:-16000}
+      CORS_ORIGINS: ${CORS_ORIGINS:-["http://localhost:5173"]}
+    volumes:
+      - runtime_data:/app/data/runtime
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import socket; s=socket.create_connection(('127.0.0.1', 8000), 2); s.close()",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    networks:
+      - app-net
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    environment:
+      API_PASSWORD: ${API_PASSWORD:?Задайте API_PASSWORD в .env или переменных окружения}
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-5173}:8080"
+    networks:
+      - app-net
+    restart: unless-stopped
+
+volumes:
+  runtime_data:
+
+networks:
+  app-net:
+    driver: bridge

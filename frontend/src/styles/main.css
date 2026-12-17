@@ -1,0 +1,130 @@
+:root {
+  --color-bg: #0f1215;
+  --color-surface: #161b20;
+  --color-surface-raised: #1c232a;
+  --color-border: #2c3540;
+  --color-border-strong: #3f4b59;
+  --color-text: #eef2f6;
+  --color-text-muted: #93a1b0;
+  --color-accent: #38bdf8;
+  --color-accent-ink: #08131a;
+  --color-accent-muted: #7dd3fc;
+  --color-ok: #34d399;
+  --color-warning: #f59e0b;
+  --color-error: #f87171;
+
+  --radius-md: 6px;
+  --radius-sm: 4px;
+  --transition-fast: 140ms ease;
+
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --target-size: 36px;
+  --header-height: 72px;
+
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-bg);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (pointer: coarse), (max-width: 639px) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-height) + 12px);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--color-accent-muted);
+  overflow-wrap: anywhere;
+}
+
+code,
+pre,
+.mono {
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:where(button, select, input:not([type='checkbox'], [type='radio'], [type='range'])) {
+  min-block-size: var(--target-size);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Базовые правила доступного нативного <dialog> */
+dialog.sheet-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(720px, calc(100dvw - 2rem));
+  max-height: 85svh;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  overscroll-behavior: contain;
+}
+
+dialog.sheet-dialog:not([open]) {
+  display: none;
+}
+
+dialog.sheet-dialog::backdrop {
+  background: rgb(5 8 11 / 72%);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 639px) {
+  dialog.sheet-dialog {
+    margin: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 85svh;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    border-bottom: 0;
+  }
+}

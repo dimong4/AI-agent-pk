@@ -1,5 +1,8 @@
 /** Fallback light-dismiss для браузеров без атрибута `closedby="any"`. */
-export function handleDialogBackdropClick(event: MouseEvent, dialog: HTMLDialogElement | null): void {
+export function handleDialogBackdropClick(
+  event: MouseEvent,
+  dialog: HTMLDialogElement | null,
+): void {
   if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return
   if (event.target !== dialog) return
   const rect = dialog.getBoundingClientRect()

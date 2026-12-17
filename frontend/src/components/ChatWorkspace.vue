@@ -287,9 +287,9 @@ defineExpose({ loadInitial })
       <div class="messages" aria-live="polite">
         <div v-if="!messages.length" class="chat-welcome">
           <p>
-            Укажите бюджет, задачи, разрешение и частоту монитора, а также имеющиеся
-            комплектующие. Подборщик предложит до трёх конфигураций по каталогу, проверяющий сверит
-            совместимость и ограничения по спецификациям.
+            Укажите бюджет, задачи, разрешение и частоту монитора, а также имеющиеся комплектующие.
+            Подборщик предложит до трёх конфигураций по каталогу, проверяющий сверит совместимость и
+            ограничения по спецификациям.
           </p>
           <div class="quick-prompts">
             <button
@@ -339,18 +339,10 @@ defineExpose({ loadInitial })
             <div v-for="act in msg.pending_actions" :key="act.id" class="approval-card">
               <div class="approval-card__text">{{ act.summary }}</div>
               <div v-if="act.status === 'pending'" class="approval-card__btns">
-                <button
-                  type="button"
-                  class="btn-primary-sm"
-                  @click="handleAction(act.id, true)"
-                >
+                <button type="button" class="btn-primary-sm" @click="handleAction(act.id, true)">
                   Подтвердить
                 </button>
-                <button
-                  type="button"
-                  class="btn-outline-sm"
-                  @click="handleAction(act.id, false)"
-                >
+                <button type="button" class="btn-outline-sm" @click="handleAction(act.id, false)">
                   Отклонить
                 </button>
               </div>
@@ -446,12 +438,7 @@ defineExpose({ loadInitial })
       <div class="dialog-shell">
         <header class="dialog-shell__head">
           <h2 id="sidebar-dialog-title" class="dialog-shell__title">Диалоги и память</h2>
-          <button
-            type="button"
-            class="btn-outline-sm"
-            autofocus
-            @click="sidebarDialogRef?.close()"
-          >
+          <button type="button" class="btn-outline-sm" autofocus @click="sidebarDialogRef?.close()">
             Закрыть
           </button>
         </header>
@@ -488,7 +475,9 @@ defineExpose({ loadInitial })
               <input v-model="newKey" class="mem-input" placeholder="Ключ (напр. budget)" />
               <input v-model="newLabel" class="mem-input" placeholder="Название (напр. Бюджет)" />
               <input v-model="newValue" class="mem-input" placeholder="Значение (напр. 150000)" />
-              <button type="button" class="btn-primary-sm" @click="addManualMemory">Сохранить</button>
+              <button type="button" class="btn-primary-sm" @click="addManualMemory">
+                Сохранить
+              </button>
             </div>
             <p v-if="!memoryItems.length" class="panel__empty">Записей пока нет.</p>
             <ul v-else class="mem-list">
@@ -511,8 +500,14 @@ defineExpose({ loadInitial })
                 <template v-else>
                   <div class="mem-item__value">{{ item.value }}</div>
                   <div class="mem-item__actions">
-                    <button type="button" class="btn-link" @click="beginEdit(item)">Изменить</button>
-                    <button type="button" class="btn-link btn-danger" @click="removeMemory(item.id)">
+                    <button type="button" class="btn-link" @click="beginEdit(item)">
+                      Изменить
+                    </button>
+                    <button
+                      type="button"
+                      class="btn-link btn-danger"
+                      @click="removeMemory(item.id)"
+                    >
                       Удалить
                     </button>
                   </div>

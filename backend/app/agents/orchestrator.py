@@ -182,15 +182,34 @@ def _extract_intent(text: str, catalog: Catalog, memory: list[MemoryItem]) -> Pa
         "подбери",
         "сборк",
         "конфиг",
-        "пк",
-        "компьютер",
         "вариант",
         "бюджет",
-        "подойд",
-        "совмест",
     )
+    spec_triggers = (
+        "?",
+        "разъем",
+        "разъём",
+        "питан",
+        "длин",
+        "габарит",
+        "размер",
+        "форм-фактор",
+        "форм фактор",
+        "список",
+        "поддержива",
+        "характеристик",
+        "спецификац",
+        "мощност",
+        "какой",
+        "какая",
+        "какие",
+        "сколько",
+    )
+    has_explicit_build = any(t in lower for t in ("собери", "подбери", "сборк", "конфиг"))
     is_build = bool(budget_rub) or bool(owned) or any(t in lower for t in build_triggers)
-    is_question = "?" in text and not any(w in lower for w in ("собери", "подбери", "сборку"))
+    is_question = not has_explicit_build and (
+        "?" in text or (budget_rub is None and not owned and any(s in lower for s in spec_triggers))
+    )
 
     return ParsedIntent(
         budget_rub=budget_rub,
@@ -312,11 +331,11 @@ class MultiAgentChatOrchestrator:
         if budget is None:
             reply = (
                 "Чтобы подобрать 2–3 сбалансированные сборки и проверить их совместимость, "
-                "укажите, пожалуйста:\n"
-                "1. **Бюджет** (в рублях, например `150 000 ₽`).\n"
-                "2. **Задачи** (игры, киберспорт, монтаж, локальный ИИ, офис) и параметры монитора "
-                "(например, `1440p 144 Гц`).\n"
-                "3. **Уже имеющиеся детали**, если они есть."
+                "укажите:\n"
+                "1. Бюджет (в рублях, например 150 000 ₽).\n"
+                "2. Задачи (игры, киберспорт, монтаж, локальный ИИ, офис) и параметры монитора "
+                "(например, 1440p 144 Гц).\n"
+                "3. Уже имеющиеся детали, если они есть."
             )
             return ChatMessage(
                 role="assistant",
@@ -628,10 +647,10 @@ class MultiAgentChatOrchestrator:
             if llm_text:
                 return llm_text
 
-        citations = "\n".join(
-            f"- **{s.doc_title}** (стр. {s.page}, «{s.section}»): {s.snippet}" for s in sources[:3]
+        citations = "\n\n".join(
+            f"{s.doc_title} (стр. {s.page}, {s.section}):\n{s.snippet}" for s in sources
         )
-        return f"По найденным спецификациям:\n\n{citations}"
+        return f"Данные из спецификаций:\n\n{citations}"
 
     async def _synthesize_build_reply(
         self,

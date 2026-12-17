@@ -200,6 +200,33 @@ def check_full_compatibility(
                         source_url=psu.spec_url,
                     )
                 )
+        if psu_spec and gpus and (gpu_spec := HARDWARE_SPECS.get(gpus[0].id)):
+            if gpu_spec.requires_12vhpwr and not psu_spec.has_12vhpwr:
+                issues.append(
+                    CompatibilityIssue(
+                        status=CheckStatus.WARNING,
+                        message=(
+                            f"Разъём питания GPU: {gpus[0].name} использует 16-pin 12VHPWR, "
+                            f"у БП {psu.name} нет нативного кабеля (потребуется переходник на {gpu_spec.pcie_8pin_needed}× 8-pin PCIe)."
+                        ),
+                        part_ids=[psu.id, gpus[0].id],
+                        source_url=psu.spec_url,
+                    )
+                )
+            elif gpu_spec.pcie_8pin_needed > psu_spec.pcie_8pin_count and not (
+                gpu_spec.requires_12vhpwr and psu_spec.has_12vhpwr
+            ):
+                issues.append(
+                    CompatibilityIssue(
+                        status=CheckStatus.ERROR,
+                        message=(
+                            f"Нехватка кабелей PCIe у БП {psu.name}: требуется "
+                            f"{gpu_spec.pcie_8pin_needed}× 8-pin, доступно {psu_spec.pcie_8pin_count}."
+                        ),
+                        part_ids=[psu.id, gpus[0].id],
+                        source_url=psu.spec_url,
+                    )
+                )
 
     # 5. Bottleneck check (CPU vs GPU + monitor resolution)
     if cpus and gpus:

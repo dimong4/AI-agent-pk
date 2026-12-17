@@ -27,6 +27,7 @@ class Part(BaseModel):
     price: float = Field(ge=0)
     socket: str | None = None
     spec_url: str | None = None
+    price_source: str | None = None
 
     @property
     def normalized_socket(self) -> str | None:
@@ -38,6 +39,7 @@ class BuildRequest(BaseModel):
     currency: Currency = Currency.RUB
     owned_part_ids: list[str] = Field(default_factory=list, max_length=20)
     comment: str = Field(default="", max_length=2000)
+    full_build: bool = False
 
 
 class CheckStatus(str, Enum):
@@ -68,3 +70,4 @@ class BuildOption(BaseModel):
 class BuildResponse(BaseModel):
     owned_parts: list[Part]
     options: list[BuildOption]
+    message: str | None = None

@@ -5,6 +5,7 @@ services:
       dockerfile: backend/Dockerfile
     environment:
       API_PASSWORD: ${API_PASSWORD:?Задайте API_PASSWORD в .env или переменных окружения}
+      ENABLE_DOCS: ${ENABLE_DOCS:-false}
       CATALOG_CLASS: ${CATALOG_CLASS:-app.agents.catalog:CsvCatalog}
       PICKER_CLASS: ${PICKER_CLASS:-app.agents.picker:RagPicker}
       CHECKER_CLASS: ${CHECKER_CLASS:-app.agents.stubs:SocketChecker}
@@ -39,6 +40,8 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+    environment:
+      API_PASSWORD: ${API_PASSWORD:?Задайте API_PASSWORD в .env или переменных окружения}
     depends_on:
       backend:
         condition: service_healthy

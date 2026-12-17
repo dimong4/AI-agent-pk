@@ -84,3 +84,9 @@ def test_api_allows_valid_password(
     response = auth_client.get("/api/health", headers={"Authorization": f"Bearer {password}"})
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
+
+
+@pytest.mark.parametrize("path", ["/docs", "/redoc", "/openapi.json"])
+def test_api_docs_disabled_by_default(auth_client: TestClient, path: str) -> None:
+    response = auth_client.get(path)
+    assert response.status_code == 404

@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=(BACKEND_ENV_FILE, ".env"), extra="ignore")
 
     api_password: SecretStr | None = None
+    enable_docs: bool = False
 
     catalog_class: str = "app.agents.catalog:CsvCatalog"
     catalog_csv_path: Path | None = None

@@ -166,7 +166,7 @@ backend/.venv/bin/python scripts/build_rag_index.py
 
 ## Эндпоинты API
 
-Все маршруты `/api/*` защищены Bearer-авторизацией по `API_PASSWORD` из `backend/.env` (при пустом `API_PASSWORD` доступ закрыт — fail-closed).
+Все маршруты `/api/*` защищены Bearer-авторизацией по `API_PASSWORD` из `backend/.env` (при пустом `API_PASSWORD` доступ закрыт — fail-closed). Swagger UI (`/docs`, `/redoc`, `/openapi.json`) по умолчанию отключён (для локальной отладки можно включить флагом `ENABLE_DOCS=true`). Прокси фронтенда (Nginx в Docker / Vite в dev-режиме) подставляет заголовок `Authorization` на серверной стороне, поэтому в веб-интерфейсе пароль вводить не нужно и в JS-бандл он не попадает.
 
 - `GET /api/health` — проверка состояния сервиса;
 - `GET /api/parts` — список комплектующих (фильтр `?category=...`);
@@ -190,8 +190,8 @@ docker compose up --build -d
 ```
 
 После запуска:
-- веб-интерфейс (Nginx + прокси `/api/`): `http://localhost:5173/`
-- API и Swagger UI: `http://localhost:8000/docs`
+- веб-интерфейс (Nginx + серверный прокси `/api/` с подстановкой `Authorization`): `http://localhost:5173/`
+- прямой API (`Authorization: Bearer ...`, документация `/docs` отключена по умолчанию): `http://localhost:8000`
 - долговременная память, диалоги и `.md`-файлы сохраняются в Docker volume `runtime_data` (`/app/data/runtime`).
 
 Остановка: `docker compose down` (или `docker compose down -v` для очистки volume).
@@ -213,7 +213,7 @@ cp .env.example .env
 backend/.venv/bin/uvicorn app.main:app --app-dir backend --reload --port 8000
 ```
 
-API будет доступно на `http://127.0.0.1:8000`, Swagger UI — на `http://127.0.0.1:8000/docs`.
+API будет доступно на `http://127.0.0.1:8000` (прямые запросы требуют `Authorization: Bearer ...`, `/docs` отключён при `ENABLE_DOCS=false`).
 
 #### 2. Frontend
 
@@ -223,14 +223,14 @@ npm ci
 npm run dev -- --port 5173
 ```
 
-Интерфейс откроется на `http://localhost:5173/` (Vite проксирует `/api` на `http://localhost:8000`). При первом входе введите `API_PASSWORD` в форму авторизации (токен сохраняется в `sessionStorage`).
+Интерфейс откроется на `http://localhost:5173/` (Vite dev proxy на серверной стороне читает `API_PASSWORD` из окружения или `backend/.env` и подставляет заголовок для `/api/*`).
 
 ---
 
 ## Тесты, линтеры и CI
 
 ```bash
-# Backend: форматирование, линтинг и все тесты (49 тестов)
+# Backend: форматирование, линтинг и все тесты (52 теста)
 backend/.venv/bin/ruff format --check .
 backend/.venv/bin/ruff check .
 backend/.venv/bin/pytest backend/tests tests -v

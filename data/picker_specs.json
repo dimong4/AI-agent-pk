@@ -1,0 +1,122 @@
+[
+  {
+    "part_id": "1",
+    "socket": "LGA1700",
+    "section": "Package Specifications",
+    "url": "https://www.intel.com/content/www/us/en/products/sku/236773/intel-core-i9-processor-14900k-36m-cache-up-to-6-00-ghz/specifications.html"
+  },
+  {
+    "part_id": "2",
+    "socket": "LGA1700",
+    "section": "Package Specifications",
+    "url": "https://www.intel.com/content/www/us/en/products/sku/236783/intel-core-i7-processor-14700k-33m-cache-up-to-5-60-ghz/specifications.html"
+  },
+  {
+    "part_id": "3",
+    "socket": "LGA1700",
+    "section": "Package Specifications",
+    "url": "https://www.intel.com/content/www/us/en/products/sku/236799/intel-core-i5-processor-14600k-24m-cache-up-to-5-30-ghz/specifications.html"
+  },
+  {
+    "part_id": "4",
+    "socket": "LGA1700",
+    "section": "Package Specifications",
+    "url": "https://www.intel.com/content/www/us/en/products/sku/236777/intel-core-i5-processor-14400f-20m-cache-up-to-4-70-ghz/specifications.html"
+  },
+  {
+    "part_id": "5",
+    "socket": "LGA1851",
+    "section": "Package Specifications",
+    "url": "https://www.intel.com/content/www/us/en/products/sku/241060/intel-core-ultra-9-processor-285k-36m-cache-up-to-5-70-ghz/specifications.html"
+  },
+  {
+    "part_id": "6",
+    "socket": "LGA1851",
+    "section": "Package Specifications",
+    "url": "https://www.intel.com/content/www/us/en/products/sku/241066/intel-core-ultra-5-processor-245k-24m-cache-up-to-5-20-ghz/specifications.html"
+  },
+  {
+    "part_id": "7",
+    "socket": "AM5",
+    "section": "General Specifications",
+    "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x.html"
+  },
+  {
+    "part_id": "8",
+    "socket": "AM5",
+    "section": "General Specifications",
+    "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html"
+  },
+  {
+    "part_id": "9",
+    "socket": "AM5",
+    "section": "General Specifications",
+    "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600x.html"
+  },
+  {
+    "part_id": "10",
+    "socket": "AM4",
+    "section": "General Specifications",
+    "url": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-7-5800x3d.html"
+  },
+  {
+    "part_id": "11",
+    "socket": "LGA1700",
+    "section": "CPU",
+    "url": "https://rog.asus.com/motherboards/rog-maximus/rog-maximus-z790-hero-model/spec/"
+  },
+  {
+    "part_id": "12",
+    "socket": "LGA1700",
+    "section": "Socket",
+    "url": "https://www.msi.com/Motherboard/MAG-Z790-TOMAHAWK-WIFI/Specification"
+  },
+  {
+    "part_id": "13",
+    "socket": "LGA1700",
+    "section": "CPU",
+    "url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b760-plus-wifi/techspec/"
+  },
+  {
+    "part_id": "14",
+    "socket": "LGA1700",
+    "section": "CPU",
+    "url": "https://www.gigabyte.com/Motherboard/B760M-AORUS-ELITE-AX-rev-1x/sp"
+  },
+  {
+    "part_id": "15",
+    "socket": "LGA1851",
+    "section": "CPU",
+    "url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-f-gaming-wifi/spec/"
+  },
+  {
+    "part_id": "16",
+    "socket": "LGA1851",
+    "section": "Socket",
+    "url": "https://www.msi.com/Motherboard/PRO-B860-P-WIFI/Specification"
+  },
+  {
+    "part_id": "17",
+    "socket": "AM5",
+    "section": "CPU",
+    "url": "https://rog.asus.com/motherboards/rog-crosshair/rog-crosshair-x870e-hero/spec/"
+  },
+  {
+    "part_id": "18",
+    "socket": "AM5",
+    "section": "Socket",
+    "url": "https://www.msi.com/Motherboard/MAG-X870-TOMAHAWK-WIFI/Specification"
+  },
+  {
+    "part_id": "19",
+    "socket": "AM5",
+    "section": "CPU",
+    "url": "https://www.gigabyte.com/Motherboard/B650-AORUS-ELITE-AX-rev-10-11/sp"
+  },
+  {
+    "part_id": "20",
+    "socket": "AM4",
+    "section": "Socket",
+    "url": "https://www.msi.com/Motherboard/B550-A-PRO/Specification"
+  }
+]

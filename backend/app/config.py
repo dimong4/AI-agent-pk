@@ -5,6 +5,7 @@ from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
+DEFAULT_SPEC_INDEX = Path(__file__).resolve().parents[2] / "data" / "picker_specs.json"
 
 
 class Settings(BaseSettings):
@@ -14,10 +15,10 @@ class Settings(BaseSettings):
 
     catalog_class: str = "app.agents.catalog:CsvCatalog"
     catalog_csv_path: Path | None = None
-    picker_class: str = "app.agents.stubs:StubPicker"
+    picker_class: str = "app.agents.picker:RagPicker"
     checker_class: str = "app.agents.stubs:SocketChecker"
 
-    picker_spec_index: Path | None = None
+    picker_spec_index: Path | None = DEFAULT_SPEC_INDEX
     picker_use_yandex: bool = False
     yandex_api_key: SecretStr | None = None
     yandex_folder_id: str | None = None

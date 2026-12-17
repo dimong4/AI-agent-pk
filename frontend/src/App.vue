@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 
-import { api } from '@/api/client'
+import { ApiError, api, getApiPassword, setApiPassword } from '@/api/client'
 import type { Part } from '@/api/types'
 import BudgetSlider from '@/components/BudgetSlider.vue'
 import BuildResult from '@/components/BuildResult.vue'
@@ -12,16 +12,39 @@ const budget = ref(120_000)
 const ownedPartIds = ref<string[]>([])
 const catalog = ref<Part[]>([])
 const catalogError = ref<string | null>(null)
+const apiPassword = ref(getApiPassword())
+const needsAuth = ref(false)
 
-const { result, isLoading, error, build, runDemo } = useBuild()
+const { result, isLoading, error, errorStatus, build, runDemo } = useBuild()
 
-onMounted(async () => {
+async function loadCatalog() {
+  catalogError.value = null
   try {
     catalog.value = await api.listParts()
-  } catch {
-    catalogError.value = 'Не удалось загрузить каталог — бэкенд запущен?'
+    needsAuth.value = false
+  } catch (err) {
+    if (err instanceof ApiError && err.status === 401) {
+      needsAuth.value = true
+      catalogError.value = 'Введите пароль API, чтобы загрузить каталог.'
+    } else {
+      catalogError.value =
+        err instanceof Error ? err.message : 'Не удалось загрузить каталог — бэкенд запущен?'
+    }
+  }
+}
+
+onMounted(loadCatalog)
+
+watch(errorStatus, (status) => {
+  if (status === 401) {
+    needsAuth.value = true
   }
 })
+
+async function authorize() {
+  setApiPassword(apiPassword.value.trim())
+  await loadCatalog()
+}
 
 function submit() {
   build({ budget: budget.value, currency: 'RUB', owned_part_ids: ownedPartIds.value })
@@ -37,6 +60,22 @@ function submit() {
 
     <main class="layout">
       <form class="card card--form" @submit.prevent="submit">
+        <div v-if="needsAuth" class="auth">
+          <label for="api-password" class="auth__label">Пароль API</label>
+          <div class="auth__row">
+            <input
+              id="api-password"
+              v-model="apiPassword"
+              class="auth__input"
+              type="password"
+              placeholder="Введите пароль из backend/.env"
+              autocomplete="current-password"
+              @keydown.enter.prevent="authorize"
+            />
+            <button type="button" class="auth__btn" @click="authorize">Войти</button>
+          </div>
+        </div>
+
         <BudgetSlider v-model="budget" />
         <OwnedPartsList v-model="ownedPartIds" :catalog="catalog" />
         <p v-if="catalogError" class="error">{{ catalogError }}</p>
@@ -184,5 +223,40 @@ function submit() {
 .error {
   margin: 0;
   color: var(--color-error);
+}
+
+.auth {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth__label {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.auth__row {
+  display: flex;
+  gap: 10px;
+}
+
+.auth__input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-raised);
+}
+
+.auth__btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-raised);
+  color: var(--color-accent-light);
+  font-weight: 600;
+  cursor: pointer;
 }
 </style>

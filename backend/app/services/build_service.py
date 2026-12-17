@@ -54,7 +54,14 @@ class BuildService:
         for index, part_ids in enumerate(candidates, start=1):
             to_buy = self.resolve_parts(part_ids)
             options.append(await self.make_option(f"Вариант {index}", owned + to_buy, to_buy))
-        return BuildResponse(owned_parts=owned, options=options)
+        message: str | None = None
+        if not options:
+            explainer = getattr(self._picker, "explain_empty", None)
+            if callable(explainer):
+                message = explainer(request, owned)
+            if not message:
+                message = "Подходящих вариантов сборки не найдено."
+        return BuildResponse(owned_parts=owned, options=options, message=message)
 
     async def make_option(self, title: str, parts: list[Part], to_buy: list[Part]) -> BuildOption:
         report = await self._call("checker", self._checker.check(parts))

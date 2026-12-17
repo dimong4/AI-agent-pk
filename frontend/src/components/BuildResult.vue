@@ -11,6 +11,10 @@ const isOwned = (id: string) => props.result.owned_parts.some((part) => part.id 
 
 <template>
   <div class="result">
+    <p v-if="!result.options.length" class="empty">
+      {{ result.message || 'Подходящих вариантов сборки не найдено.' }}
+    </p>
+
     <article v-for="option in result.options" :key="option.title" class="option">
       <header class="option__header">
         <h3 class="option__title">{{ option.title }}</h3>
@@ -46,6 +50,16 @@ const isOwned = (id: string) => props.result.owned_parts.some((part) => part.id 
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+
+.empty {
+  margin: 0;
+  padding: 24px;
+  border: 1px solid rgb(245 196 81 / 35%);
+  border-radius: var(--radius-lg);
+  background: rgb(245 196 81 / 10%);
+  color: var(--color-text);
+  line-height: 1.5;
 }
 
 .option {

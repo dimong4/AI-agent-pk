@@ -16,6 +16,7 @@ def csv_api_client(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.delenv("CATALOG_CLASS", raising=False)
     monkeypatch.delenv("CATALOG_CSV_PATH", raising=False)
     monkeypatch.delenv("PICKER_CLASS", raising=False)
+    monkeypatch.delenv("PICKER_SPEC_INDEX", raising=False)
     monkeypatch.delenv("CHECKER_CLASS", raising=False)
     get_settings.cache_clear()
     get_build_service.cache_clear()
@@ -155,18 +156,39 @@ def test_api_default_catalog_returns_all_categories(csv_api_client: TestClient) 
 
 
 def test_api_builds_with_csv_catalog_and_owned_cpu(csv_api_client: TestClient) -> None:
-    response = csv_api_client.post("/api/builds", json={"budget": 150_000, "owned_part_ids": ["9"]})
+    response = csv_api_client.post("/api/builds", json={"budget": 40_000, "owned_part_ids": ["9"]})
     assert response.status_code == 200
     body = response.json()
     assert [p["id"] for p in body["owned_parts"]] == ["9"]
+    assert body["message"] is None
+    assert len(body["options"]) == 2
 
-    matching = body["options"][1]
+    matching = body["options"][0]
     assert matching["report"]["is_compatible"] is True
     assert matching["purchase_price"] == sum(
         p["price"] for p in matching["parts"] if p["id"] != "9"
     )
     board = next(p for p in matching["parts"] if p["category"] == "motherboard")
     assert board["socket"] == "AM5"
+
+
+def test_api_builds_two_budgets_with_csv_catalog(csv_api_client: TestClient) -> None:
+    affordable = csv_api_client.post("/api/builds", json={"budget": 40_000, "owned_part_ids": []})
+    assert affordable.status_code == 200
+    affordable_body = affordable.json()
+    assert len(affordable_body["options"]) == 3
+    assert affordable_body["message"] is None
+    assert affordable_body["options"][0]["purchase_price"] == 36_672
+    assert all(opt["report"]["is_compatible"] for opt in affordable_body["options"])
+
+    too_low = csv_api_client.post("/api/builds", json={"budget": 30_000, "owned_part_ids": []})
+    assert too_low.status_code == 200
+    too_low_body = too_low.json()
+    assert too_low_body["options"] == []
+    assert "Недостаточно бюджета (30 000 ₽)" in too_low_body["message"]
+    assert "Intel Core i5-14400F + ASUS TUF GAMING B760-PLUS WIFI" in too_low_body["message"]
+    assert "36 672 ₽" in too_low_body["message"]
+    assert "6 672 ₽" in too_low_body["message"]
 
 
 def test_api_builds_detects_socket_conflict_for_owned_csv_parts(
@@ -177,6 +199,9 @@ def test_api_builds_detects_socket_conflict_for_owned_csv_parts(
     )
     assert response.status_code == 200
     options = response.json()["options"]
-    assert len(options) == 2
-    for option in options:
-        assert option["report"]["is_compatible"] is False
+    assert len(options) == 1
+    report = options[0]["report"]
+    assert report["is_compatible"] is False
+    assert report["issues"][0]["part_ids"] == ["9", "13"]
+    assert "AMD Ryzen 5 7600X" in report["issues"][0]["message"]
+    assert "ASUS TUF GAMING B760-PLUS WIFI" in report["issues"][0]["message"]

@@ -65,7 +65,9 @@ def test_rejects_unaffordable_or_unsupported_budget(
         json={"budget": price, "currency": currency, "owned_part_ids": ["cpu-r5-7600"]},
     )
     assert response.status_code == 200
-    assert response.json()["options"] == []
+    body = response.json()
+    assert body["options"] == []
+    assert body["message"]
 
 
 @pytest.mark.parametrize("owned_part_ids", [["cpu-r5-7600"], ["cpu-r5-7600", "mb-b650"]])

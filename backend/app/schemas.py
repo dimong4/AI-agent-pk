@@ -69,3 +69,4 @@ class BuildOption(BaseModel):
 class BuildResponse(BaseModel):
     owned_parts: list[Part]
     options: list[BuildOption]
+    message: str | None = None

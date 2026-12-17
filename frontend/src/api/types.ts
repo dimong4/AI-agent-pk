@@ -44,6 +44,7 @@ export interface BuildOption {
 export interface BuildResponse {
   owned_parts: Part[]
   options: BuildOption[]
+  message?: string | null
 }
 
 export type DemoScenario = 'compatible' | 'socket_conflict'

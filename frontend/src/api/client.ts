@@ -1,5 +1,7 @@
 import type { BuildRequest, BuildResponse, DemoScenario, Part } from './types'
 
+const PASSWORD_STORAGE_KEY = 'pc_builder_api_password'
+
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -9,10 +11,35 @@ export class ApiError extends Error {
   }
 }
 
+export function getApiPassword(): string {
+  try {
+    return sessionStorage.getItem(PASSWORD_STORAGE_KEY) ?? ''
+  } catch {
+    return ''
+  }
+}
+
+export function setApiPassword(password: string): void {
+  try {
+    if (password) {
+      sessionStorage.setItem(PASSWORD_STORAGE_KEY, password)
+    } else {
+      sessionStorage.removeItem(PASSWORD_STORAGE_KEY)
+    }
+  } catch {
+    // Игнорируем ограничения storage в изолированных окружениях
+  }
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const password = getApiPassword()
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+  if (password) {
+    headers.Authorization = `Bearer ${password}`
+  }
   const response = await fetch(`/api${path}`, {
-    headers: { 'Content-Type': 'application/json' },
     ...init,
+    headers: { ...headers, ...(init?.headers as Record<string, string> | undefined) },
   })
   if (!response.ok) {
     const body = await response.json().catch(() => null)

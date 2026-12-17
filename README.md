@@ -49,6 +49,7 @@ AI-agent-pk/
 │   │   └── schemas.py       # Общие контракты данных
 │   ├── tests/               # Автотесты (API, авторизация, каталог, пикер, MCP, RAG, безопасность)
 │   ├── .env.example         # Пример конфигурации без секретов
+│   ├── Dockerfile           # Multi-stage сборка production-образа backend
 │   └── requirements*.txt    # Зависимости backend
 ├── frontend/
 │   ├── src/
@@ -57,15 +58,20 @@ AI-agent-pk/
 │   │   ├── styles/          # Базовые CSS-токены и адаптивные правила (320px–1440px+)
 │   │   ├── utils/           # Вспомогательная логика нативных <dialog>
 │   │   └── App.vue          # Главный layout с шапкой и переключением режимов
+│   ├── Dockerfile           # Multi-stage сборка (Node build -> nginx-unprivileged)
+│   ├── nginx.conf           # SPA fallback и прокси /api/ на backend:8000
 │   └── package.json         # Скрипты Vite, TypeScript, ESLint, Prettier
 ├── data/
-│   ├── docs/                # 19 Markdown-документов (105 страниц) для RAG
+│   ├── docs/                # 19 Markdown-документов (106 страниц) для RAG
 │   ├── components.csv       # Каталог из 50 комплектующих (7 категорий, цены RUB, магазины, doc_url)
 │   ├── picker_specs.json    # Индекс сокетов для RagPicker
 │   └── rag_index.json       # Предсобранный индекс RAG
 ├── scripts/
 │   └── build_rag_index.py   # Скрипт пересборки data/rag_index.json из data/docs/*.md
 ├── tests/                   # Корневые тесты совместимости
+├── .env.example             # Пример переменных для Docker Compose
+├── .dockerignore            # Исключения для сборки Docker-образов
+├── docker-compose.yml       # Оркестрация backend + frontend + volume runtime_data
 ├── .github/workflows/ci.yml # GitHub Actions CI (backend + frontend)
 ├── .pre-commit-config.yaml  # Хуки ruff, conventional-commit и др.
 └── ruff.toml                # Правила линтинга и форматирования Python
@@ -175,7 +181,24 @@ backend/.venv/bin/python scripts/build_rag_index.py
 
 ## Локальный запуск
 
-### 1. Backend
+### Вариант A: Через Docker Compose (рекомендуется)
+
+```bash
+cp .env.example .env
+# Отредактируйте .env и задайте API_PASSWORD (и при необходимости YANDEX_API_KEY / YANDEX_FOLDER_ID)
+docker compose up --build -d
+```
+
+После запуска:
+- веб-интерфейс (Nginx + прокси `/api/`): `http://localhost:5173/`
+- API и Swagger UI: `http://localhost:8000/docs`
+- долговременная память, диалоги и `.md`-файлы сохраняются в Docker volume `runtime_data` (`/app/data/runtime`).
+
+Остановка: `docker compose down` (или `docker compose down -v` для очистки volume).
+
+### Вариант Б: Локально для разработки
+
+#### 1. Backend
 
 ```bash
 cd backend
@@ -192,7 +215,7 @@ backend/.venv/bin/uvicorn app.main:app --app-dir backend --reload --port 8000
 
 API будет доступно на `http://127.0.0.1:8000`, Swagger UI — на `http://127.0.0.1:8000/docs`.
 
-### 2. Frontend
+#### 2. Frontend
 
 ```bash
 cd frontend

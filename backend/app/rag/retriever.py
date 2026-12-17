@@ -47,8 +47,53 @@ class RagSource(BaseModel):
     score: float
 
 
+_STOPWORDS = frozenset(
+    {
+        "для",
+        "или",
+        "при",
+        "без",
+        "под",
+        "над",
+        "про",
+        "как",
+        "что",
+        "это",
+        "где",
+        "чем",
+        "кто",
+        "какой",
+        "какая",
+        "какое",
+        "какие",
+        "какую",
+        "выбрать",
+        "лучше",
+        "можно",
+        "нужно",
+        "есть",
+        "нет",
+        "все",
+        "всё",
+        "его",
+        "них",
+        "the",
+        "and",
+        "for",
+        "with",
+        "how",
+        "what",
+        "which",
+    }
+)
+
+
 def _tokenize(text: str) -> list[str]:
-    return [tok.lower() for tok in _TOKEN_RE.findall(text) if len(tok) >= 2]
+    return [
+        tok
+        for raw in _TOKEN_RE.findall(text)
+        if len(tok := raw.lower()) >= 2 and tok not in _STOPWORDS
+    ]
 
 
 def parse_markdown_doc(path: Path) -> list[RagChunk]:
@@ -186,7 +231,7 @@ class RagRetriever:
             section_l = item.chunk.section.lower()
             for term in set(terms):
                 if len(term) >= 3 and term in section_l:
-                    score += 0.35
+                    score += 0.65
             if any(
                 phrase in item.chunk.text.lower() for phrase in (query_lower,) if len(phrase) >= 6
             ):
@@ -199,7 +244,7 @@ class RagRetriever:
         results: list[RagSource] = []
         for score, chunk in scored[:top_k]:
             clean_text, _ = sanitize_rag_chunk(chunk.text, chunk.chunk_id)
-            snippet = clean_text[:280].rstrip() + ("…" if len(clean_text) > 280 else "")
+            snippet = clean_text[:1200].rstrip() + ("…" if len(clean_text) > 1200 else "")
             results.append(
                 RagSource(
                     doc_id=chunk.doc_id,

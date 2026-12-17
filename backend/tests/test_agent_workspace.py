@@ -29,14 +29,27 @@ def isolated_env(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
 
 def test_rag_corpus_meets_minimum_and_handles_missing_data() -> None:
     retriever = RagRetriever.from_docs_or_index()
-    assert retriever.stats["documents"] >= 10
-    assert retriever.stats["pages"] >= 50
+    assert retriever.stats["documents"] >= 19
+    assert retriever.stats["pages"] >= 100
 
     hits = retriever.search("ASUS TUF GAMING B760-PLUS WIFI сокет DDR5")
     assert hits
     assert hits[0].page >= 1
     assert hits[0].section
     assert hits[0].doc_title
+
+    # Проверяем все 4 типа детальных спецификаций (плата/CPU, корпус, GPU, БП)
+    board_hits = retriever.search("список процов для ASUS TUF GAMING B760-PLUS WIFI")
+    assert board_hits and "i5-14400F" in board_hits[0].snippet
+
+    case_hits = retriever.search("максимальная длина видеокарты форм фактор Fractal Design North")
+    assert case_hits and "355 мм" in case_hits[0].snippet
+
+    gpu_hits = retriever.search("питание размеры RTX 4080 SUPER")
+    assert gpu_hits and "12VHPWR" in gpu_hits[0].snippet
+
+    psu_hits = retriever.search("мощность разъемы Corsair RM850e")
+    assert psu_hits and "850 Вт" in psu_hits[0].snippet and "12VHPWR" in psu_hits[0].snippet
 
     empty_hits = retriever.search("какую кофеварку выбрать для капучино")
     assert empty_hits == []
@@ -279,3 +292,15 @@ def test_full_build_mode_and_case_preferences(isolated_env: Path) -> None:
             p["category"] == "case" and "Fractal Design North" in p["name"]
             for p in builds[0]["parts"]
         )
+
+        # 5. Вопрос про разъёмы БП без знака вопроса отвечает из RAG без требования бюджета
+        psu_qa = client.post(
+            f"/api/chats/{chat['id']}/messages",
+            json={"content": "мощность и разъемы Corsair RM850e"},
+            headers=headers,
+        )
+        assert psu_qa.status_code == 200
+        qa_reply = psu_qa.json()["reply"]
+        assert qa_reply["sources"]
+        assert "12VHPWR" in qa_reply["content"]
+        assert "850" in qa_reply["content"]

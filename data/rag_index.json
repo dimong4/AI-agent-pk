@@ -673,5 +673,275 @@
     "section": "Обработка дефицита бюджета и валюты",
     "url": "https://www.dns-shop.ru/guide/",
     "text": "При недостатке бюджета для минимальной совместимой конфигурации система обязана не скрывать ошибку и не подбирать несовместимые детали, а сообщить точную стоимость минимально возможной совместимой сборки и величину нехватки средств в рублях."
+  },
+  {
+    "chunk_id": "16_motherboards_cpu_support_matrix-p1",
+    "doc_id": "16_motherboards_cpu_support_matrix",
+    "doc_title": "Материнские платы: подробный список поддерживаемых процессоров и характеристик",
+    "page": 1,
+    "section": "ASUS ROG MAXIMUS Z790 HERO (ID 11, LGA1700, ATX)",
+    "url": "https://www.intel.com/content/www/us/en/support/articles/000005579/processors.html",
+    "text": "Сокет: LGA1700, чипсет: Intel Z790, форм-фактор: ATX (305 x 244 мм), питание VRM: 20+1+2 фазы (90A).\nПоддерживаемые процессоры: Intel Core 14-го поколения (i9-14900K, i9-14900KS, i7-14700K, i5-14600K, i5-14400F, i3-14100), 13-го поколения (i9-13900K, i7-13700K, i5-13600K, i5-13400F) и 12-го поколения (i9-12900K, i7-12700K, i5-12600K, i5-12400F). Из каталога: Intel Core i9-14900K (ID 1), i7-14700K (ID 2), i5-14600K (ID 3), i5-14400F (ID 4).\nПамять: 4x DDR5 DIMM до 192 ГБ (до 7800+ МТ/с OC). Накопители: 5x M.2 NVMe (PCIe 5.0 через карту Hyper M.2 + PCIe 4.0 x4). Слоты PCIe: 2x PCIe 5.0 x16."
+  },
+  {
+    "chunk_id": "16_motherboards_cpu_support_matrix-p2",
+    "doc_id": "16_motherboards_cpu_support_matrix",
+    "doc_title": "Материнские платы: подробный список поддерживаемых процессоров и характеристик",
+    "page": 2,
+    "section": "MSI MAG Z790 TOMAHAWK WIFI (ID 12, LGA1700, ATX)",
+    "url": "https://www.intel.com/content/www/us/en/support/articles/000005579/processors.html",
+    "text": "Сокет: LGA1700, чипсет: Intel Z790, форм-фактор: ATX (304.8 x 243.8 мм), питание VRM: 16+1+1 фазы (90A).\nПоддерживаемые процессоры: Intel Core 14-го, 13-го и 12-го поколений (Core i9, i7, i5, i3, Pentium Gold, Celeron для LGA1700). Из каталога: Intel Core i9-14900K (ID 1), Intel Core i7-14700K (ID 2), Intel Core i5-14600K (ID 3), Intel Core i5-14400F (ID 4).\nПамять: 4x DDR5 DIMM до 256 ГБ (до 7200+ МТ/с OC). Накопители: 4x M.2 PCIe 4.0 x4, 7x SATA 6Gb/s. Слоты PCIe: 1x PCIe 5.0 x16."
+  },
+  {
+    "chunk_id": "16_motherboards_cpu_support_matrix-p3",
+    "doc_id": "16_motherboards_cpu_support_matrix",
+    "doc_title": "Материнские платы: подробный список поддерживаемых процессоров и характеристик",
+    "page": 3,
+    "section": "ASUS TUF GAMING B760-PLUS WIFI (ID 13, LGA1700, ATX)",
+    "url": "https://www.intel.com/content/www/us/en/support/articles/000005579/processors.html",
+    "text": "Сокет: LGA1700, чипсет: Intel B760, форм-фактор: ATX (305 x 244 мм), питание VRM: 12+1 DrMOS.\nПоддерживаемые процессоры: Intel Core 14-го поколения (включая i5-14400F, i5-14600K, i7-14700K, i9-14900K с обновлением BIOS при необходимости), 13-го поколения (i5-13400F, i5-13600K, i7-13700K) и 12-го поколения (i5-12400F, i7-12700K). Из каталога: i9-14900K (ID 1), i7-14700K (ID 2), i5-14600K (ID 3), i5-14400F (ID 4). Для длительной 100%-нагрузки i9-14900K предпочтительнее Z790.\nПамять: 4x DDR5 DIMM до 192 ГБ (до 7200 МТ/с). Накопители: 3x M.2 PCIe 4.0 x4. Слоты PCIe: 1x PCIe 5.0 x16."
+  },
+  {
+    "chunk_id": "16_motherboards_cpu_support_matrix-p4",
+    "doc_id": "16_motherboards_cpu_support_matrix",
+    "doc_title": "Материнские платы: подробный список поддерживаемых процессоров и характеристик",
+    "page": 4,
+    "section": "Gigabyte B760M AORUS ELITE AX (ID 14, LGA1700, Micro-ATX)",
+    "url": "https://www.intel.com/content/www/us/en/support/articles/000005579/processors.html",
+    "text": "Сокет: LGA1700, чипсет: Intel B760, форм-фактор: Micro-ATX (244 x 244 мм), питание VRM: 12+1+1 фазы (60A).\nПоддерживаемые процессоры: Intel Core 14-го, 13-го и 12-го поколений под LGA1700 (Core i9, i7, i5, i3). Из каталога: Intel Core i9-14900K (ID 1), i7-14700K (ID 2), i5-14600K (ID 3), i5-14400F (ID 4). Оптимальна для i5-14400F и i5-14600K в компактных корпусах.\nПамять: 4x DDR5 DIMM до 192 ГБ (до 7600 МТ/с). Накопители: 2x M.2 PCIe 4.0 x4. Слоты PCIe: 1x PCIe 4.0 x16."
+  },
+  {
+    "chunk_id": "16_motherboards_cpu_support_matrix-p5",
+    "doc_id": "16_motherboards_cpu_support_matrix",
+    "doc_title": "Материнские платы: подробный список поддерживаемых процессоров и характеристик",
+    "page": 5,
+    "section": "ASUS ROG STRIX Z890-F GAMING WIFI (ID 15, LGA1851, ATX)",
+    "url": "https://www.intel.com/content/www/us/en/support/articles/000005579/processors.html",
+    "text": "Сокет: LGA1851, чипсет: Intel Z890, форм-фактор: ATX (305 x 244 мм), питание VRM: 16+1+2+2 фазы (110A).\nПоддерживаемые процессоры: исключительно процессоры Intel Core Ultra Series 2 (Arrow Lake-S) под сокет LGA1851: Core Ultra 9 285K, Core Ultra 7 265K/265KF, Core Ultra 5 245K/245KF/235/225. Из каталога: Intel Core Ultra 9 285K (ID 5) и Intel Core Ultra 5 245K (ID 6). Процессоры 12/13/14-го поколений LGA1700 НЕ поддерживаются.\nПамять: 4x DDR5 DIMM до 192 ГБ (до 8600+ МТ/с, включая CUDIMM). Накопители: 5x M.2 (1x PCIe 5.0 x4 + 4x PCIe 4.0 x4)."
+  },
+  {
+    "chunk_id": "16_motherboards_cpu_support_matrix-p6",
+    "doc_id": "16_motherboards_cpu_support_matrix",
+    "doc_title": "Материнские платы: подробный список поддерживаемых процессоров и характеристик",
+    "page": 6,
+    "section": "MSI PRO B860-P WIFI (ID 16, LGA1851, ATX)",
+    "url": "https://www.intel.com/content/www/us/en/support/articles/000005579/processors.html",
+    "text": "Сокет: LGA1851, чипсет: Intel B860, форм-фактор: ATX (304.8 x 243.8 мм), питание VRM: 12+1+1+1 фазы.\nПоддерживаемые процессоры: исключительно процессоры Intel Core Ultra Series 2 (Arrow Lake-S, сокет LGA1851): Core Ultra 9 285K, Core Ultra 7 265K/265KF, Core Ultra 5 245K/245KF/225. Из каталога: Intel Core Ultra 9 285K (ID 5) и Intel Core Ultra 5 245K (ID 6). Процессоры LGA1700 (i5-14400F, i7-14700K и др.) НЕсовместимы.\nПамять: 4x DDR5 DIMM до 256 ГБ (до 8600+ МТ/с). Накопители: 3x M.2 (1x PCIe 5.0 x4 + 2x PCIe 4.0 x4)."
+  },
+  {
+    "chunk_id": "16_motherboards_cpu_support_matrix-p7",
+    "doc_id": "16_motherboards_cpu_support_matrix",
+    "doc_title": "Материнские платы: подробный список поддерживаемых процессоров и характеристик",
+    "page": 7,
+    "section": "ASUS ROG CROSSHAIR X870E HERO (ID 17, AM5, ATX)",
+    "url": "https://www.intel.com/content/www/us/en/support/articles/000005579/processors.html",
+    "text": "Сокет: AM5, чипсет: AMD X870E, форм-фактор: ATX (305 x 244 мм), питание VRM: 18+2+2 фазы (110A).\nПоддерживаемые процессоры: AMD Ryzen серии 9000 (9950X, 9900X, 9800X3D, 9700X, 9600X), серии 8000G (8700G, 8600G) и серии 7000 (7950X3D, 7950X, 7900X, 7800X3D, 7700X, 7600X, 7600). Из каталога: AMD Ryzen 9 9950X (ID 7), Ryzen 7 9800X3D (ID 8), Ryzen 5 7600X (ID 9). Ryzen 5000 (5800X3D, AM4) НЕ поддерживается.\nПамять: 4x DDR5 DIMM до 192 ГБ (EXPO). Накопители: 5x M.2 (3x PCIe 5.0 x4 + 2x PCIe 4.0 x4)."
+  },
+  {
+    "chunk_id": "16_motherboards_cpu_support_matrix-p8",
+    "doc_id": "16_motherboards_cpu_support_matrix",
+    "doc_title": "Материнские платы: подробный список поддерживаемых процессоров и характеристик",
+    "page": 8,
+    "section": "MSI MAG X870 TOMAHAWK WIFI (ID 18, AM5, ATX)",
+    "url": "https://www.intel.com/content/www/us/en/support/articles/000005579/processors.html",
+    "text": "Сокет: AM5, чипсет: AMD X870, форм-фактор: ATX (304.8 x 243.8 мм), питание VRM: 14+2+1 фазы (80A).\nПоддерживаемые процессоры: AMD Ryzen 9000 (из коробки без обновления BIOS: 9950X, 9900X, 9800X3D, 9700X, 9600X), Ryzen 8000 и Ryzen 7000 (7950X, 7800X3D, 7700X, 7600X). Из каталога: AMD Ryzen 9 9950X (ID 7), Ryzen 7 9800X3D (ID 8), Ryzen 5 7600X (ID 9).\nПамять: 4x DDR5 DIMM до 256 ГБ (до 8400+ МТ/с). Накопители: 4x M.2 (2x PCIe 5.0 x4 + 2x PCIe 4.0 x4)."
+  },
+  {
+    "chunk_id": "16_motherboards_cpu_support_matrix-p9",
+    "doc_id": "16_motherboards_cpu_support_matrix",
+    "doc_title": "Материнские платы: подробный список поддерживаемых процессоров и характеристик",
+    "page": 9,
+    "section": "Gigabyte B650 AORUS ELITE AX (ID 19, AM5, ATX)",
+    "url": "https://www.intel.com/content/www/us/en/support/articles/000005579/processors.html",
+    "text": "Сокет: AM5, чипсет: AMD B650, форм-фактор: ATX (305 x 244 мм), питание VRM: 14+2+1 фазы (70A).\nПоддерживаемые процессоры: AMD Ryzen 7000 (7600, 7600X, 7700X, 7800X3D, 7900X, 7950X), Ryzen 8000G и Ryzen 9000 (9600X, 9700X, 9800X3D, 9900X, 9950X — с BIOS AGESA 1.2.0.0a+ через Q-Flash Plus). Из каталога: AMD Ryzen 9 9950X (ID 7), Ryzen 7 9800X3D (ID 8), Ryzen 5 7600X (ID 9).\nПамять: 4x DDR5 DIMM до 192 ГБ (EXPO). Накопители: 3x M.2 (1x PCIe 5.0 x4 + 2x PCIe 4.0 x4)."
+  },
+  {
+    "chunk_id": "16_motherboards_cpu_support_matrix-p10",
+    "doc_id": "16_motherboards_cpu_support_matrix",
+    "doc_title": "Материнские платы: подробный список поддерживаемых процессоров и характеристик",
+    "page": 10,
+    "section": "MSI B550-A PRO (ID 20, AM4, ATX)",
+    "url": "https://www.intel.com/content/www/us/en/support/articles/000005579/processors.html",
+    "text": "Сокет: AM4, чипсет: AMD B550, форм-фактор: ATX (305 x 244 мм), питание VRM: 10+2+1 Duet Rail.\nПоддерживаемые процессоры: AMD Ryzen 5000 (5950X, 5900X, 5800X3D, 5800X, 5700X3D, 5700X, 5600X, 5600, 5500), Ryzen 4000G и Ryzen 3000 (3950X, 3700X, 3600). Из каталога: AMD Ryzen 7 5800X3D (ID 10). Процессоры AM5 (7600X, 9800X3D, 9950X) НЕ поддерживаются.\nПамять: исключительно 4x DDR4 DIMM до 128 ГБ (до 4400 МТ/с OC). Накопители: 2x M.2 (1x PCIe 4.0 x4 + 1x PCIe 3.0 x4)."
+  },
+  {
+    "chunk_id": "17_cases_dimensions_formfactors-p1",
+    "doc_id": "17_cases_dimensions_formfactors",
+    "doc_title": "Корпуса ПК: точные габариты, лимиты длины GPU и форм-факторы плат",
+    "page": 1,
+    "section": "Fractal Design North (ID 41, Mid-Tower)",
+    "url": "https://www.fractal-design.com",
+    "text": "Поддерживаемые форм-факторы материнских плат: ATX, Micro-ATX (mATX), Mini-ITX. Платы E-ATX НЕ поддерживаются.\nМаксимальная длина видеокарты (GPU): до 355 мм (без переднего радиатора СЖО), до 300 мм (при установке спереди радиатора СЖО 240/280/360 мм).\nМаксимальная высота кулера CPU: 170 мм (145 мм при установленном боковом кронштейне вентиляторов в сетчатой версии).\nМаксимальная длина блока питания (PSU): до 255 мм (с одной корзиной HDD) или до 155 мм (с двумя корзинами HDD).\nГабариты корпуса (Д × Ш × В): 447 × 215 × 469 мм. Штатные вентиляторы: 2 × 140 мм Aspect PWM спереди."
+  },
+  {
+    "chunk_id": "17_cases_dimensions_formfactors-p2",
+    "doc_id": "17_cases_dimensions_formfactors",
+    "doc_title": "Корпуса ПК: точные габариты, лимиты длины GPU и форм-факторы плат",
+    "page": 2,
+    "section": "NZXT H5 Flow (2024) (ID 42, Mid-Tower)",
+    "url": "https://www.fractal-design.com",
+    "text": "Поддерживаемые форм-факторы материнских плат: ATX, Micro-ATX (mATX), Mini-ITX.\nМаксимальная длина видеокарты (GPU): до 410 мм (без переднего радиатора СЖО), до 365 мм (с передним радиатором СЖО).\nМаксимальная высота кулера CPU: до 170 мм.\nМаксимальная длина блока питания (PSU): до 200 мм.\nГабариты корпуса (Д × Ш × В): 430 × 225 × 465 мм. Штатные вентиляторы: 1 × 120 мм спереди, 1 × 120 мм сзади; поддержка СЖО до 360 мм спереди и до 240 мм сверху."
+  },
+  {
+    "chunk_id": "17_cases_dimensions_formfactors-p3",
+    "doc_id": "17_cases_dimensions_formfactors",
+    "doc_title": "Корпуса ПК: точные габариты, лимиты длины GPU и форм-факторы плат",
+    "page": 3,
+    "section": "Lian Li Lancool 216 (ID 43, Mid-Tower)",
+    "url": "https://www.fractal-design.com",
+    "text": "Поддерживаемые форм-факторы материнских плат: E-ATX (шириной до 280 мм), ATX, Micro-ATX (mATX), Mini-ITX.\nМаксимальная длина видеокарты (GPU): до 392 мм (вмещает любую RTX 4090 и RX 7900 XTX).\nМаксимальная высота кулера CPU: до 180.5 мм.\nМаксимальная длина блока питания (PSU): до 220 мм.\nГабариты корпуса (Д × Ш × В): 480.9 × 235 × 491.7 мм. Штатные вентиляторы: 2 × 160 мм спереди + 1 × 140 мм сзади. Поддержка СЖО до 360 мм сверху и спереди."
+  },
+  {
+    "chunk_id": "17_cases_dimensions_formfactors-p4",
+    "doc_id": "17_cases_dimensions_formfactors",
+    "doc_title": "Корпуса ПК: точные габариты, лимиты длины GPU и форм-факторы плат",
+    "page": 4,
+    "section": "DeepCool CH560 (ID 44, Mid-Tower)",
+    "url": "https://www.fractal-design.com",
+    "text": "Поддерживаемые форм-факторы материнских плат: E-ATX, ATX, Micro-ATX (mATX), Mini-ITX.\nМаксимальная длина видеокарты (GPU): до 380 мм.\nМаксимальная высота кулера CPU: до 175 мм.\nМаксимальная длина блока питания (PSU): до 170 мм.\nГабариты корпуса (Д × Ш × В): 458 × 230 × 471 мм. Штатные вентиляторы: 3 × 140 мм ARGB спереди + 1 × 120 мм ARGB сзади. Поддержка СЖО до 360 мм сверху и спереди."
+  },
+  {
+    "chunk_id": "17_cases_dimensions_formfactors-p5",
+    "doc_id": "17_cases_dimensions_formfactors",
+    "doc_title": "Корпуса ПК: точные габариты, лимиты длины GPU и форм-факторы плат",
+    "page": 5,
+    "section": "Cougar Duoface Pro RGB (ID 45, Mid-Tower)",
+    "url": "https://www.fractal-design.com",
+    "text": "Поддерживаемые форм-факторы материнских плат: E-ATX, ATX, Micro-ATX (mATX), Mini-ITX, CEB.\nМаксимальная длина видеокарты (GPU): до 390 мм.\nМаксимальная высота кулера CPU: до 190 мм.\nМаксимальная длина блока питания (PSU): до 200 мм.\nГабариты корпуса (Д × Ш × В): 465 × 240 × 496 мм. Штатные вентиляторы: 3 × 120 мм ARGB спереди + 1 × 120 мм ARGB сзади; сменные передние панели (сетка / закалённое стекло)."
+  },
+  {
+    "chunk_id": "18_gpus_power_and_dimensions-p1",
+    "doc_id": "18_gpus_power_and_dimensions",
+    "doc_title": "Видеокарты: габариты, энергопотребление и разъёмы питания",
+    "page": 1,
+    "section": "NVIDIA GeForce RTX 4090 (ID 21, 24 ГБ GDDR6X)",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/",
+    "text": "Габариты: длина 336–358 мм (референс Founders Edition 304 мм, типичные нереференсные 3.5-слотовые версии 350–358 мм), ширина 140–150 мм, толщина 3–3.5 слота (61–75 мм). Не помещается в корпуса с лимитом ≤355 мм без запаса (риск конфликта в Fractal Design North).\nПитание: TGP 450 Вт, рекомендуемый блок питания от 850 Вт (до 1000 Вт в паре с i9-14900K).\nРазъёмы питания: 1 × 16-pin 12VHPWR / 12V-2x6 (или комплектный переходник на 4 × 8-pin PCIe)."
+  },
+  {
+    "chunk_id": "18_gpus_power_and_dimensions-p2",
+    "doc_id": "18_gpus_power_and_dimensions",
+    "doc_title": "Видеокарты: габариты, энергопотребление и разъёмы питания",
+    "page": 2,
+    "section": "NVIDIA GeForce RTX 4080 SUPER (ID 22, 16 ГБ GDDR6X)",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/",
+    "text": "Габариты: длина 310–340 мм, ширина 135–145 мм, толщина 3–3.2 слота (~61–65 мм). Помещается во все 5 корпусов каталога (при отсутствии переднего радиатора в Fractal Design North).\nПитание: TGP 320 Вт, рекомендуемый блок питания от 750–850 Вт.\nРазъёмы питания: 1 × 16-pin 12VHPWR / 12V-2x6 (или переходник на 3 × 8-pin PCIe)."
+  },
+  {
+    "chunk_id": "18_gpus_power_and_dimensions-p3",
+    "doc_id": "18_gpus_power_and_dimensions",
+    "doc_title": "Видеокарты: габариты, энергопотребление и разъёмы питания",
+    "page": 3,
+    "section": "NVIDIA GeForce RTX 4070 Ti SUPER (ID 23, 16 ГБ GDDR6X)",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/",
+    "text": "Габариты: длина 285–320 мм, ширина 125–140 мм, толщина 2.5–3 слота (~50–62 мм). Совместима со всеми 5 корпусами каталога.\nПитание: TGP 285 Вт, рекомендуемый блок питания от 700–750 Вт.\nРазъёмы питания: 1 × 16-pin 12VHPWR / 12V-2x6 (или переходник на 2 × 8-pin PCIe)."
+  },
+  {
+    "chunk_id": "18_gpus_power_and_dimensions-p4",
+    "doc_id": "18_gpus_power_and_dimensions",
+    "doc_title": "Видеокарты: габариты, энергопотребление и разъёмы питания",
+    "page": 4,
+    "section": "NVIDIA GeForce RTX 4070 SUPER (ID 24, 12 ГБ GDDR6X)",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/",
+    "text": "Габариты: длина 244–305 мм, ширина 115–135 мм, толщина 2–2.5 слота (~42–52 мм). Совместима со всеми 5 корпусами каталога.\nПитание: TGP 220 Вт, рекомендуемый блок питания от 650–700 Вт.\nРазъёмы питания: 1 × 16-pin 12VHPWR / 12V-2x6 (или переходник на 2 × 8-pin PCIe)."
+  },
+  {
+    "chunk_id": "18_gpus_power_and_dimensions-p5",
+    "doc_id": "18_gpus_power_and_dimensions",
+    "doc_title": "Видеокарты: габариты, энергопотребление и разъёмы питания",
+    "page": 5,
+    "section": "NVIDIA GeForce RTX 4060 Ti (ID 25, 8 ГБ GDDR6)",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/",
+    "text": "Габариты: длина 240–270 мм, ширина 112–128 мм, толщина 2–2.2 слота (~40–45 мм). Совместима с любым корпусом каталога.\nПитание: TGP 160–165 Вт, рекомендуемый блок питания от 550 Вт.\nРазъёмы питания: 1 × 8-pin PCIe (стандартный 6+2 pin)."
+  },
+  {
+    "chunk_id": "18_gpus_power_and_dimensions-p6",
+    "doc_id": "18_gpus_power_and_dimensions",
+    "doc_title": "Видеокарты: габариты, энергопотребление и разъёмы питания",
+    "page": 6,
+    "section": "NVIDIA GeForce RTX 4060 (ID 26, 8 ГБ GDDR6)",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/",
+    "text": "Габариты: длина 220–250 мм, ширина 110–124 мм, толщина 2 слота (~40 мм). Компактная, помещается в любые корпуса.\nПитание: TGP 115 Вт, рекомендуемый блок питания от 550 Вт.\nРазъёмы питания: 1 × 8-pin PCIe (стандартный 6+2 pin)."
+  },
+  {
+    "chunk_id": "18_gpus_power_and_dimensions-p7",
+    "doc_id": "18_gpus_power_and_dimensions",
+    "doc_title": "Видеокарты: габариты, энергопотребление и разъёмы питания",
+    "page": 7,
+    "section": "AMD Radeon RX 7900 XTX (ID 27, 24 ГБ GDDR6)",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/",
+    "text": "Габариты: длина 287–345 мм, ширина 135–145 мм, толщина 2.5–3.2 слота (~51–65 мм).\nПитание: TBP 355 Вт, рекомендуемый блок питания от 800–850 Вт.\nРазъёмы питания: 2 × 8-pin или 3 × 8-pin PCIe (в зависимости от нереференсного исполнения; в большинстве флагманских версий 3 × 8-pin)."
+  },
+  {
+    "chunk_id": "18_gpus_power_and_dimensions-p8",
+    "doc_id": "18_gpus_power_and_dimensions",
+    "doc_title": "Видеокарты: габариты, энергопотребление и разъёмы питания",
+    "page": 8,
+    "section": "AMD Radeon RX 7900 XT (ID 28, 20 ГБ GDDR6)",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/",
+    "text": "Габариты: длина 276–330 мм, ширина 125–138 мм, толщина 2.5–3 слота (~50–60 мм).\nПитание: TBP 315 Вт, рекомендуемый блок питания от 750 Вт.\nРазъёмы питания: 2 × 8-pin PCIe (в отдельных OC-версиях 3 × 8-pin)."
+  },
+  {
+    "chunk_id": "18_gpus_power_and_dimensions-p9",
+    "doc_id": "18_gpus_power_and_dimensions",
+    "doc_title": "Видеокарты: габариты, энергопотребление и разъёмы питания",
+    "page": 9,
+    "section": "AMD Radeon RX 7800 XT (ID 29, 16 ГБ GDDR6)",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/",
+    "text": "Габариты: длина 267–310 мм, ширина 120–134 мм, толщина 2.5 слота (~50 мм).\nПитание: TBP 263 Вт, рекомендуемый блок питания от 700 Вт.\nРазъёмы питания: 2 × 8-pin PCIe."
+  },
+  {
+    "chunk_id": "18_gpus_power_and_dimensions-p10",
+    "doc_id": "18_gpus_power_and_dimensions",
+    "doc_title": "Видеокарты: габариты, энергопотребление и разъёмы питания",
+    "page": 10,
+    "section": "AMD Radeon RX 7700 XT (ID 30, 12 ГБ GDDR6)",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/",
+    "text": "Габариты: длина 267–300 мм, ширина 120–130 мм, толщина 2.5 слота (~50 мм).\nПитание: TBP 245 Вт, рекомендуемый блок питания от 700 Вт.\nРазъёмы питания: 2 × 8-pin PCIe."
+  },
+  {
+    "chunk_id": "19_psu_wattage_and_connectors-p1",
+    "doc_id": "19_psu_wattage_and_connectors",
+    "doc_title": "Блоки питания (PSU): мощность, стандарты и полный список разъёмов",
+    "page": 1,
+    "section": "Corsair RM850e 850W (ID 36)",
+    "url": "https://www.corsair.com/eu/en/p/psu/cp-9020296-eu/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-eu",
+    "text": "Номинальная мощность: 850 Вт (линия +12В: 70.8 А / 850 Вт), стандарт: ATX 3.0 / ATX 3.1, сертификат КПД: 80 PLUS Gold, полностью модульный, длина корпуса БП: 140 мм.\nРазъёмы питания:\n- ATX 24-pin: 1 шт.\n- CPU EPS 12V (4+4 pin): 2 шт.\n- PCIe 12VHPWR / 12V-2x6 (12+4 pin): 1 шт. (до 600 Вт, нативный кабель)\n- PCIe 8-pin (6+2 pin): 4 шт. (достаточно для любых видеокарт RTX 40 и RX 7000)\n- SATA: 7 шт., Molex (PATA): 4 шт."
+  },
+  {
+    "chunk_id": "19_psu_wattage_and_connectors-p2",
+    "doc_id": "19_psu_wattage_and_connectors",
+    "doc_title": "Блоки питания (PSU): мощность, стандарты и полный список разъёмов",
+    "page": 2,
+    "section": "be quiet! Pure Power 12 M 850W (ID 37)",
+    "url": "https://www.corsair.com/eu/en/p/psu/cp-9020296-eu/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-eu",
+    "text": "Номинальная мощность: 850 Вт (две линии +12В: 40 А + 36 А, суммарно 850 Вт), стандарт: ATX 3.0, сертификат КПД: 80 PLUS Gold, полностью модульный, длина корпуса БП: 160 мм.\nРазъёмы питания:\n- ATX 20+4 pin: 1 шт.\n- CPU P8 / P4+4 (EPS 12V): 2 шт.\n- PCIe 5.0 12VHPWR (12+4 pin): 1 шт. (до 600 Вт)\n- PCIe 6+2 pin: 4 шт.\n- SATA: 6 шт., PATA (Molex): 2 шт."
+  },
+  {
+    "chunk_id": "19_psu_wattage_and_connectors-p3",
+    "doc_id": "19_psu_wattage_and_connectors",
+    "doc_title": "Блоки питания (PSU): мощность, стандарты и полный список разъёмов",
+    "page": 3,
+    "section": "MSI MAG A750GL PCIE5 750W (ID 38)",
+    "url": "https://www.corsair.com/eu/en/p/psu/cp-9020296-eu/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-eu",
+    "text": "Номинальная мощность: 750 Вт (линия +12В: 62 А / 744 Вт), стандарт: ATX 3.0 / PCIe 5.0, сертификат КПД: 80 PLUS Gold, полностью модульный, длина корпуса БП: 140 мм.\nРазъёмы питания:\n- ATX 24-pin: 1 шт.\n- CPU EPS 12V (4+4 pin): 2 шт.\n- PCIe 5.0 12VHPWR (16-pin): 1 шт. (до 450 Вт, нативный кабель)\n- PCIe 6+2 pin: 3 шт.\n- SATA: 8 шт., Molex: 4 шт., FDD: 1 шт."
+  },
+  {
+    "chunk_id": "19_psu_wattage_and_connectors-p4",
+    "doc_id": "19_psu_wattage_and_connectors",
+    "doc_title": "Блоки питания (PSU): мощность, стандарты и полный список разъёмов",
+    "page": 4,
+    "section": "DeepCool GamerStorm PN850M 850W (ID 39)",
+    "url": "https://www.corsair.com/eu/en/p/psu/cp-9020296-eu/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-eu",
+    "text": "Номинальная мощность: 850 Вт (линия +12В: 70.8 А / 850 Вт), стандарт: ATX 3.1 / PCIe 5.1, сертификат КПД: 80 PLUS Gold, полностью модульный, длина корпуса БП: 140 мм.\nРазъёмы питания:\n- ATX 24-pin: 1 шт.\n- CPU EPS 12V (4+4 pin): 2 шт.\n- PCIe 5.1 12V-2x6 (16-pin): 1 шт. (до 600 Вт, нативный кабель)\n- PCIe 6+2 pin: 3 шт.\n- SATA: 8 шт., 4-pin Peripheral (Molex): 4 шт."
+  },
+  {
+    "chunk_id": "19_psu_wattage_and_connectors-p5",
+    "doc_id": "19_psu_wattage_and_connectors",
+    "doc_title": "Блоки питания (PSU): мощность, стандарты и полный список разъёмов",
+    "page": 5,
+    "section": "DeepCool PF700 700W (ID 40)",
+    "url": "https://www.corsair.com/eu/en/p/psu/cp-9020296-eu/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-eu",
+    "text": "Номинальная мощность: 700 Вт (линия +12В: 58 А / 696 Вт), стандарт: ATX 2.4 (без нативного 12VHPWR), сертификат КПД: 80 PLUS Standard, немодульный, длина корпуса БП: 140 мм.\nРазъёмы питания:\n- ATX 20+4 pin: 1 шт.\n- CPU EPS 12V (4+4 pin): 1 шт. (один кабель питания CPU)\n- PCIe 12VHPWR / 12V-2x6: отсутствует (только через комплектный переходник видеокарты)\n- PCIe 6+2 pin: 4 шт. (на двух кабелях)\n- SATA: 6 шт., 4-pin Peripheral (Molex): 2 шт.\nОграничение: не рекомендуется для связок с RTX 4090, RTX 4080 SUPER, RX 7900 XTX и мощных плат с двумя разъёмами 8-pin CPU под разгоном."
   }
 ]

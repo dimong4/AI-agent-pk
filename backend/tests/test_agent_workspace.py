@@ -38,18 +38,29 @@ def test_rag_corpus_meets_minimum_and_handles_missing_data() -> None:
     assert hits[0].section
     assert hits[0].doc_title
 
-    # Проверяем все 4 типа детальных спецификаций (плата/CPU, корпус, GPU, БП)
+    # Проверяем все 4 типа детальных спецификаций (плата/CPU, корпус, GPU, БП) и точные URL секций
     board_hits = retriever.search("список процов для ASUS TUF GAMING B760-PLUS WIFI")
     assert board_hits and "i5-14400F" in board_hits[0].snippet
+    assert "asus.com" in board_hits[0].url
 
     case_hits = retriever.search("максимальная длина видеокарты форм фактор Fractal Design North")
     assert case_hits and "355 мм" in case_hits[0].snippet
+    assert "fractal-design.com" in case_hits[0].url
+
+    cougar_hits = retriever.search("длина видеокарты для Cougar")
+    assert cougar_hits and "390 мм" in cougar_hits[0].snippet
+    assert "cougargaming.com" in cougar_hits[0].url
+    assert all(
+        "fractal-design.com" not in hit.url for hit in cougar_hits if "Cougar" in hit.section
+    )
 
     gpu_hits = retriever.search("питание размеры RTX 4080 SUPER")
     assert gpu_hits and "12VHPWR" in gpu_hits[0].snippet
+    assert "nvidia.com" in gpu_hits[0].url
 
     psu_hits = retriever.search("мощность разъемы Corsair RM850e")
     assert psu_hits and "850 Вт" in psu_hits[0].snippet and "12VHPWR" in psu_hits[0].snippet
+    assert "corsair.com" in psu_hits[0].url
 
     empty_hits = retriever.search("какую кофеварку выбрать для капучино")
     assert empty_hits == []

@@ -96,21 +96,35 @@ def _tokenize(text: str) -> list[str]:
     ]
 
 
+def _extract_section_url(body: str, fallback_url: str) -> tuple[str, str]:
+    """Извлекает `URL:` внутри секции и удаляет служебную строку из текста."""
+    section_url = fallback_url
+    clean_lines: list[str] = []
+    for line in body.splitlines():
+        if line.startswith("URL:"):
+            candidate = line[4:].strip()
+            if candidate:
+                section_url = candidate
+        else:
+            clean_lines.append(line)
+    return section_url, "\n".join(clean_lines).strip()
+
+
 def parse_markdown_doc(path: Path) -> list[RagChunk]:
     """Разбирает Markdown-документ с заголовком, URL и секциями `## Страница N: ...`."""
     raw = path.read_text(encoding="utf-8")
-    lines = raw.splitlines()
+    matches = list(_PAGE_RE.finditer(raw))
+    preamble = raw[: matches[0].start()] if matches else raw
     doc_title = path.stem
-    url = ""
-    for line in lines[:10]:
+    doc_url = ""
+    for line in preamble.splitlines():
         if line.startswith("# "):
             doc_title = line[2:].strip()
         elif line.startswith("URL:"):
-            url = line[4:].strip()
+            doc_url = line[4:].strip()
 
-    matches = list(_PAGE_RE.finditer(raw))
     if not matches:
-        body = raw.strip()
+        section_url, body = _extract_section_url(raw.strip(), doc_url)
         return [
             RagChunk(
                 chunk_id=f"{path.stem}-p1",
@@ -118,7 +132,7 @@ def parse_markdown_doc(path: Path) -> list[RagChunk]:
                 doc_title=doc_title,
                 page=1,
                 section=doc_title,
-                url=url,
+                url=section_url,
                 text=body,
             )
         ]
@@ -129,7 +143,7 @@ def parse_markdown_doc(path: Path) -> list[RagChunk]:
         section = match.group(2).strip()
         start = match.end()
         end = matches[idx + 1].start() if idx + 1 < len(matches) else len(raw)
-        body = raw[start:end].strip()
+        section_url, body = _extract_section_url(raw[start:end].strip(), doc_url)
         if not body:
             continue
         chunks.append(
@@ -139,7 +153,7 @@ def parse_markdown_doc(path: Path) -> list[RagChunk]:
                 doc_title=doc_title,
                 page=page_num,
                 section=section,
-                url=url,
+                url=section_url,
                 text=body,
             )
         )

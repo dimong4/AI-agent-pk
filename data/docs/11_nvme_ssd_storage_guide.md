@@ -1,17 +1,21 @@
 # Накопители M.2 NVMe PCIe 4.0 (SSD)
-URL: https://www.samsung.com/us/computing/memory-storage/solid-state-drives/990-pro-series-1tb-mz-v9p1t0b-am/
 
 ## Страница 1: Форм-фактор M.2 2280 и интерфейс PCIe 4.0 x4
+URL: https://www.samsung.com/us/computing/memory-storage/solid-state-drives/990-pro-series-1tb-mz-v9p1t0b-am/
 Все 5 твердотельных накопителей в каталоге (Samsung 990 PRO 1TB, WD Black SN850X 1TB, Kingston KC3000 1TB, Samsung 980 PRO 1TB, Kingston NV2 1TB) выполнены в стандартном форм-факторе M.2 2280 с интерфейсом NVMe PCIe 4.0 x4. Каждая материнская плата в каталоге имеет минимум 2 слота M.2 с поддержкой PCIe 4.0 x4 (включая прямой слот от процессора).
 
 ## Страница 2: Флагманские модели с DRAM-буфером (990 PRO, SN850X, KC3000)
+URL: https://www.sandisk.com/en-us/products/internal-storage/wd-black-sn850x-nvme-ssd
 Samsung 990 PRO 1TB (26 700 ₽), WD Black SN850X 1TB (26 990 ₽) и Kingston KC3000 1TB (26 990 ₽) — высокоскоростные NVMe-накопители (чтение 7000–7450 МБ/с, запись 6000–6900 МБ/с) с выделенным DRAM-кэшем и ресурсом 600–800 TBW. Оптимальны для системного диска, монтажа 4K-видео, работы с крупными базами данных и ML-датасетами.
 
 ## Страница 3: Samsung 980 PRO 1TB (22 990 ₽)
+URL: https://www.samsung.com/us/computing/memory-storage/solid-state-drives/980-pro-pcie-4-0-nvme-ssd-1tb-mz-v8p1t0b-am/
 Надёжный NVMe PCIe 4.0 x4 накопитель предыдущего поколения с DRAM-буфером, скоростью чтения до 7000 МБ/с и записи до 5000 МБ/с. Сохраняет высокий ресурс записи и стабильную производительность под длительной нагрузкой.
 
 ## Страница 4: Бюджетный Kingston NV2 1TB (7 490 ₽)
+URL: https://www.kingston.com/en/ssd/nv2-pcie-4-0-nvme-ssd
 Доступный безбуферный (DRAM-less, HMB) SSD NVMe PCIe 4.0 x4 (чтение до 3500 МБ/с, запись до 2100 МБ/с, ресурс 320 TBW). Идеален для экономии бюджета в игровых и офисных сборках без заметного влияния на скорость загрузки игр. Не рекомендуется как единственный рабочий диск для тяжёлого 4K-видеомонтажа с интенсивной перезаписью.
 
 ## Страница 5: Теплоотвод и совместимость с радиаторами плат
+URL: https://www.kingston.com/en/ssd/kc3000-pcie-4-0-nvme-m2-ssd
 При интенсивной записи высокоскоростные SSD (990 PRO, SN850X, KC3000) нагреваются до 70–80 °C без охлаждения. Все материнские платы из каталога (включая B760, B650 и B550-A PRO) комплектуются штатным радиатором как минимум для верхнего слота M.2.
